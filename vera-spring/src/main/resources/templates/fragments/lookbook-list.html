@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- Alternative Looks Strip -->
+  <section th:fragment="lookbookList" th:aria-label="#{section.others.aria}" class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+    <div class="flex items-baseline justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" th:text="#{others.heading}">함께 추천된 다른 코디</h2>
+      <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" th:text="#{others.sub}">카드를 눌러 상세 코디를 전환하세요</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+      <!-- COMPONENT: card-interactive-2 -->
+      <div th:each="look : ${looks}"
+           role="button"
+           tabindex="0"
+           data-component-id="card-interactive-2"
+           data-component-type="card"
+           data-component-variant="interactive"
+           th:attr="data-look-card=${look.index()}"
+           th:class="${look.index() == activeIndex} ? 'look-card h-full group bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer' : 'look-card h-full group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer'">
+        <img width="64" height="80" loading="lazy" decoding="async" th:src="@{${look.image()}}" th:alt="${look.cardTitle()}" class="w-16 h-20 object-cover rounded shrink-0">
+        <div class="flex flex-col gap-gutter-xs flex-1">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 th:class="${look.index() == activeIndex} ? 'font-title text-title-md text-light-primary' : 'font-title text-title-md text-light-on-surface group-hover:text-light-primary'"
+                data-design-text-token="title-md"
+                th:text="${look.cardTitle()}">Look 01 · 모던 오피스</h3>
+            <span class="flex items-center gap-gutter-xs shrink-0">
+              <span th:class="${look.best()} ? 'look-card-best font-mono text-[10px] leading-4 bg-light-tertiary text-light-on-tertiary rounded-full px-1.5' : 'look-card-best hidden font-mono text-[10px] leading-4 bg-light-tertiary text-light-on-tertiary rounded-full px-1.5'" th:text="#{badge.best}">BEST</span>
+              <span class="look-card-score font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md" th:text="${look.matchPercent()}">96%</span>
+            </span>
+          </header>
+          <p class="look-card-desc font-body text-body-md text-light-on-surface-variant line-clamp-2" data-design-text-token="body-md" th:text="${look.cardDescription()}">
+            오트밀 블레이저와 와이드 슬랙스
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

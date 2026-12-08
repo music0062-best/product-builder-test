@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- User Info & Body Measurements Input + Style Preferences + Occasion Filter Bar -->
+  <section th:fragment="measurementForm" th:aria-label="#{section.input.aria}" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+      <!-- Photo Upload + Name/Height/Weight Inputs -->
+      <form id="user-measurement-form" class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
+        <!-- Photo Upload Preview -->
+        <div class="sm:col-span-3 flex items-center gap-gutter-md">
+          <img id="input-photo-preview" width="64" height="80" decoding="async" th:src="@{${profile.photoUrl()}}" th:alt="#{photo.alt}" class="w-16 h-20 object-cover rounded border border-light-outline-variant shrink-0 bg-light-surface-container-lowest">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md" th:text="#{photo.label}">전신·상반신 사진</span>
+            <label for="input-photo-file" class="inline-flex items-center gap-gutter-xs cursor-pointer bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-sm py-1.5 font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+              <span data-design-text-token="label-md" th:text="#{photo.button}">사진 변경</span>
+            </label>
+            <input id="input-photo-file" type="file" accept="image/*" class="sr-only">
+          </div>
+        </div>
+
+        <!-- Name -->
+        <div class="sm:col-span-3 flex flex-col gap-gutter-xs">
+          <label for="input-user-name" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" th:text="#{label.name}">이름</label>
+          <input id="input-user-name" type="text" maxlength="30" th:value="${profile.name()}" th:placeholder="#{placeholder.name}" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <!-- Height (cm) -->
+        <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+          <label for="input-height" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" th:text="#{label.height}">키 (cm)</label>
+          <input id="input-height" type="number" min="130" max="220" th:value="${profile.heightCm()}" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <!-- Weight (kg) -->
+        <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
+          <label for="input-weight" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" th:text="#{label.weight}">몸무게 (kg)</label>
+          <input id="input-weight" type="number" min="30" max="180" th:value="${profile.weightKg()}" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <!-- Submit / Apply Button -->
+        <div class="sm:col-span-2">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" id="btn-apply-measurements" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg" th:text="#{btn.apply}">분석 적용</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Style Preferences (applied live) -->
+    <div id="style-preferences" class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" th:text="#{pref.heading}">스타일 선호</h2>
+        <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" th:text="#{pref.hint}">선택하면 추천이 바로 다시 계산됩니다</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-gutter-md">
+        <!-- Preferred Fit -->
+        <fieldset class="xl:col-span-3 min-w-0">
+          <legend class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" th:text="#{pref.fit.label}">선호 핏</legend>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <label th:each="code : ${ {'slim', 'regular', 'relaxed'} }">
+              <input type="radio" name="pref-fit" th:value="${code}" th:checked="${prefs.fit() == code}" class="sr-only">
+              <span class="pref-chip font-label" th:text="${#messages.msg('fit.' + code)}">레귤러</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Preferred Color Tone -->
+        <fieldset class="xl:col-span-3 min-w-0">
+          <legend class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" th:text="#{pref.tone.label}">선호 컬러 톤</legend>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <label th:each="code : ${ {'warm', 'cool', 'dark', 'soft'} }">
+              <input type="radio" name="pref-tone" th:value="${code}" th:checked="${prefs.tone() == code}" class="sr-only">
+              <span class="pref-chip font-label" th:text="${#messages.msg('tone.' + code)}">웜 뉴트럴</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Items to Avoid -->
+        <fieldset class="xl:col-span-4 min-w-0">
+          <legend class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" th:text="#{pref.avoid.label}">피하고 싶은 아이템</legend>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <label th:each="code : ${ {'skirt', 'wide', 'heels', 'knit', 'denim'} }">
+              <input type="checkbox" name="pref-avoid" th:value="${code}" th:checked="${#lists.contains(prefs.avoid(), code)}" class="sr-only">
+              <span class="pref-chip font-label" th:text="${#messages.msg('avoid.' + code)}">스커트</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Budget -->
+        <div class="xl:col-span-2 flex flex-col gap-gutter-sm min-w-0">
+          <label for="pref-budget" class="font-label text-label-md text-light-on-surface-variant" th:text="#{pref.budget.label}">코디 예산 (합계)</label>
+          <select id="pref-budget" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="0" th:selected="${prefs.budget() == 0}" th:text="#{budget.any}">제한 없음</option>
+            <option value="400000" th:selected="${prefs.budget() == 400000}" th:text="#{budget.400000}">40만원 이하</option>
+            <option value="300000" th:selected="${prefs.budget() == 300000}" th:text="#{budget.300000}">30만원 이하</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Analysis Summary & Occasion Filter Chips -->
+    <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span id="summary-user-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" th:text="${profile.summaryTitle()}">김서연님의 체형 분석</span>
+        <span id="summary-measurements-badge" class="font-mono text-mono-md text-light-tertiary tabular-nums bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-sm py-0.5" data-design-text-token="mono-md" th:text="|${profile.heightCm()}cm · ${profile.weightKg()}kg|">168cm · 54kg</span>
+        <span id="summary-body-note" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md" th:text="${profile.bodyAnalysisSummary()}">평균 키 · 균형형 실루엣 · 웜 뉴트럴 톤</span>
+      </div>
+
+      <!-- Occasion Filter Chips -->
+      <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" th:aria-label="#{occasion.aria}">
+        <button th:each="look : ${looks}"
+                th:attr="data-component-id=${look.index() == activeIndex ? 'chip-filter-selected' : 'chip-action'},
+                         data-component-variant=${look.index() == activeIndex ? 'filter' : 'action'},
+                         data-look-tab=${look.index()},
+                         aria-pressed=${look.index() == activeIndex}"
+                data-component-type="chip"
+                type="button"
+                th:class="${look.index() == activeIndex} ? 'look-tab inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change' : 'look-tab inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change'">
+          <span data-design-text-token="label-md" th:text="${look.occasionLabel()}">모던 오피스</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- Top Editorial Header -->
+  <header th:fragment="header" class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <a th:href="@{/}" class="font-display text-headline-lg text-light-on-surface tracking-tight" data-design-text-token="headline-lg">VÉRA</a>
+        <span class="hidden sm:inline font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" th:text="#{brand.subtitle}">AI 퍼스널 스타일리스트</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
+        <!-- Language Toggle (KO / EN): reloads with ?lang=, keeping the current analysis in the URL -->
+        <div role="group" id="lang-switcher" th:aria-label="#{lang.aria}" class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-lowest p-0.5">
+          <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant pl-2 pr-1 hidden sm:inline-block" aria-hidden="true">translate</span>
+          <button th:each="code : ${ {'ko', 'en'} }"
+                  type="button"
+                  th:attr="data-lang-btn=${code},aria-pressed=${code == lang}"
+                  th:text="${#strings.toUpperCase(code)}"
+                  th:class="${code == lang} ? 'lang-btn px-2 sm:px-2.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-light-primary' : 'lang-btn px-2 sm:px-2.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-light-primary'">KO</button>
+        </div>
+
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-edit-profile" class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md sm:text-label-lg px-gutter-sm sm:px-gutter-md md:px-gutter-lg py-2 sm:py-2.5 rounded hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg" th:text="#{btn.editProfile}">조건 수정</span>
+        </button>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="btn-regenerate" class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-md sm:text-label-lg px-gutter-sm sm:px-gutter-md md:px-gutter-lg py-2 sm:py-2.5 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" th:text="#{btn.regenerate}">다른 코디</span>
+        </button>
+      </div>
+    </div>
+  </header>
+</body>
+</html>

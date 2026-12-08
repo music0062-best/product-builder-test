@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- Primary Curated Lookbook Grid -->
+  <section th:fragment="lookbookDetail" th:aria-label="#{section.detail.aria}" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <!-- Left: Editorial Lookbook Photo (5 columns) -->
+    <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+      <div class="relative bg-light-surface-container rounded-md overflow-hidden border border-light-outline-variant">
+        <img id="hero-look-image" width="896" height="1200" fetchpriority="high" th:src="@{${activeLook.image()}}" th:alt="${activeLook.alt()}" class="w-full aspect-[3/4] object-cover">
+        <div class="p-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">straighten</span>
+            <span id="hero-fit-tag" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md" th:text="${activeLook.fitTag()}">하이웨이스트 비율 보완</span>
+          </div>
+          <span id="hero-match-badge" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md" th:text="${activeLook.match()}">MATCH 96%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Styling Rationale, Garment Breakdown & Tips (7 columns) -->
+    <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+      <!-- Look Title & Editorial Rationale -->
+      <div class="flex flex-col gap-gutter-sm border-b border-light-outline-variant pb-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span id="hero-look-kicker" class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md" th:text="${activeLook.kicker()}">LOOK 01 · MODERN OFFICE</span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-bookmark" th:aria-label="#{bookmark.aria}" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span id="bookmark-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" id="hero-look-title" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" th:text="${activeLook.title()}">Tailored Oatmeal &amp; Charcoal</h1>
+
+        <!-- COMPONENT: typography-body -->
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" id="hero-look-summary" class="font-body text-body-lg text-light-on-surface-variant text-balance max-w-prose" th:text="${activeLook.summary()}">168cm · 54kg 체형에 맞춰 어깨선이 자연스럽게 떨어지는 블레이저와 하이웨이스트 슬랙스를 매치해 지적이고 부드러운 인상을 완성했습니다.</p>
+      </div>
+
+      <!-- Garment Breakdown Cards -->
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" th:text="#{garment.heading}">코디 아이템 구성</h2>
+          <span id="garment-sub" th:class="${activeLook.overBudget()} ? 'font-label text-label-md text-light-error tabular-nums' : 'font-label text-label-md text-light-on-surface-variant tabular-nums'" data-design-text-token="label-md" th:text="${activeLook.garmentSummary()}">3 피스 조합 · 합계 ₩357,000</span>
+        </div>
+
+        <div id="garment-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article th:each="item : ${activeLook.items()}" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-baseline justify-between gap-gutter-xs">
+              <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md" th:text="${item.tag()}">OUTER · 01</span>
+              <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md" th:text="${item.priceLabel()}">₩189,000</span>
+            </header>
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" th:text="${item.name()}">세미 오버핏 울 블레이저</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty flex-1" data-design-text-token="body-md" th:text="${item.desc()}">
+              과하지 않은 드롭 숄더와 힙을 살짝 덮는 기장으로 상체 비율을 깔끔하게 정돈합니다.
+            </p>
+            <p th:if="${item.avoided()}" class="font-label text-label-md text-light-error" th:text="#{item.avoided}">조건에 맞는 대체 아이템이 없어요</p>
+            <p th:if="${!item.avoided() and !#lists.isEmpty(item.reasons())}" class="font-label text-label-md text-light-tertiary"
+               th:text="${'✓ ' + #strings.listJoin(item.reasons(), ' · ✓ ')}">✓ 체형 맞춤 · ✓ 선호 톤</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Styling Tips Action Card -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">palette</span>
+            <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg" th:text="#{tips.heading}">AI 스타일리스트의 착용 팁</h3>
+          </div>
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" th:text="#{tips.sub}">실루엣 &amp; 컬러 가이드</span>
+        </header>
+
+        <p id="hero-styling-tip" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md" th:text="${activeLook.tip()}">
+          이너 니트는 슬랙스 안으로 가볍게 넣어 허리선을 높여주고, 블레이저 소매를 한 번 걷어 손목을 드러내면 전체 비율이 훨씬 경쾌해 보입니다. 슈즈는 앞코가 둥글지 않은 스퀘어 토 로퍼를 추천합니다.
+        </p>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="hero-recommended-colors" class="font-label text-label-md text-light-on-surface-variant bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-1" data-design-text-token="label-md" th:text="${activeLook.recommendedColors()}">추천 컬러: 오트밀 · 차콜 · 에스프레소</span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-save-look" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-lg py-2.5 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg" th:text="#{btn.saveLook}">이 코디 저장하기</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

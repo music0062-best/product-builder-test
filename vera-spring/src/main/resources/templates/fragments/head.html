@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+  <script th:if="${gtmId != null and !#strings.isEmpty(gtmId)}"
+          async
+          th:src="|https://www.googletagmanager.com/gtm.js?id=${gtmId}|"></script>
+  <script th:if="${gtmId != null and !#strings.isEmpty(gtmId)}">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${seo.title()}">VÉRA — AI 퍼스널 스타일리스트 | 체형·취향 맞춤 코디 추천</title>
+  <meta name="description" th:content="${seo.description()}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FFF8F6">
+  <meta th:if="${!#strings.isEmpty(seo.googleVerification())}" name="google-site-verification" th:content="${seo.googleVerification()}">
+  <meta th:if="${!#strings.isEmpty(seo.naverVerification())}" name="naver-site-verification" th:content="${seo.naverVerification()}">
+
+  <!-- Canonical & language alternates (personalization params are never canonical) -->
+  <link rel="canonical" th:href="${seo.canonicalUrl()}">
+  <link rel="alternate" hreflang="ko" th:href="${seo.koUrl()}">
+  <link rel="alternate" hreflang="en" th:href="${seo.enUrl()}">
+  <link rel="alternate" hreflang="x-default" th:href="${seo.koUrl()}">
+
+  <!-- Open Graph (Naver, KakaoTalk, Facebook) & Twitter card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VÉRA">
+  <meta property="og:title" th:content="${seo.title()}">
+  <meta property="og:description" th:content="${seo.description()}">
+  <meta property="og:url" th:content="${seo.canonicalUrl()}">
+  <meta property="og:image" th:content="${seo.ogImage()}">
+  <meta property="og:image:width" content="896">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" th:content="${seo.ogImageAlt()}">
+  <meta property="og:locale" th:content="${seo.ogLocale()}">
+  <meta property="og:locale:alternate" th:content="${seo.ogLocaleAlternate()}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" th:content="${seo.title()}">
+  <meta name="twitter:description" th:content="${seo.description()}">
+  <meta name="twitter:image" th:content="${seo.ogImage()}">
+
+  <!-- Structured data (schema.org) -->
+  <script type="application/ld+json" th:utext="${seo.jsonLd()}"></script>
+
+  <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script th:if="${adsenseClientId != null and !#strings.isEmpty(adsenseClientId)}"
+          async
+          th:src="|https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}|"
+          crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script th:src="@{/js/tailwind-config.js}" id="tailwind-config"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+</html>
