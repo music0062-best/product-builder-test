@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <!-- Subtle Status Toast -->
+  <div th:fragment="toast" id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-md shadow-sm flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[18px] text-light-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md" th:text="#{js.toast.saved}">코디가 저장되었습니다.</span>
+  </div>
+</body>
+</html>

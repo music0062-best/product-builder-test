@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="vera-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#532E22"/>
+      <stop offset="100%" stop-color="#3B1E15"/>
+    </linearGradient>
+    <linearGradient id="vera-sparkle" x1="28" y1="16" x2="39" y2="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5DAD1"/>
+      <stop offset="100%" stop-color="#EDBBAB"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Editorial badge background -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#vera-bg)"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="11" fill="none" stroke="#EDBBAB" stroke-opacity="0.32" stroke-width="1"/>
+
+  <!-- Editorial serif 'V' monogram -->
+  <path fill="#FFF8F6" d="M13.5 18H26.5V20.2H23.6L32.6 40.2L43.2 20.2H40.2V18H50.5V20.2H47.6L33.2 49H30.8L16.4 20.2H13.5V18Z"/>
+
+  <!-- AI stylist 4-point sparkle accent -->
+  <path fill="url(#vera-sparkle)" d="M33.3 15.7Q34.2 20.6 38.7 21.5Q34.2 22.4 33.3 27.3Q32.4 22.4 27.9 21.5Q32.4 20.6 33.3 15.7Z"/>
+</svg>

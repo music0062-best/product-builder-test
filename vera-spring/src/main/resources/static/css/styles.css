@@ -1,0 +1,37 @@
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Style preference chips (radio / checkbox) */
+.pref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 9999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  border: 1px solid #D5C3BD;
+  background: #FFFFFF;
+  color: #1F1B19;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+}
+.pref-chip:hover { background: #F5ECE9; }
+input:checked + .pref-chip { background: #43241A; border-color: #43241A; color: #FFFFFF; }
+input[type="checkbox"]:checked + .pref-chip::before { content: '✕'; font-size: 10px; }
+input:focus-visible + .pref-chip { outline: 2px solid #43241A; outline-offset: 2px; }

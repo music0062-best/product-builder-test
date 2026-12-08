@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+      <section th:replace="~{fragments/measurement-form :: measurementForm}"></section>
+      <section th:replace="~{fragments/lookbook-detail :: lookbookDetail}"></section>
+      <section th:replace="~{fragments/lookbook-list :: lookbookList}"></section>
+    </main>
+
+    <div th:replace="~{fragments/toast :: toast}"></div>
+  </div>
+
+  <!-- Server-rendered recommendation state, localized copy for client-side toasts, and endpoints -->
+  <script th:inline="javascript">
+    window.VERA_STATE = /*[[${result}]]*/ null;
+    window.VERA_ACTIVE_INDEX = /*[[${activeIndex}]]*/ 0;
+    window.VERA_URLS = { page: /*[[@{/}]]*/ '/', api: /*[[@{/api/recommendations}]]*/ '/api/recommendations' };
+    window.VERA_I18N = {
+      defaultName: /*[[#{default.name}]]*/ '',
+      itemAvoided: /*[[#{item.avoided}]]*/ '',
+      toastUnsaved: /*[[#{js.toast.unsaved}]]*/ '',
+      toastSaved: /*[[#{js.toast.saved}]]*/ '',
+      toastNextLook: /*[[#{js.toast.nextLook}]]*/ '',
+      toastPhotoUpdated: /*[[#{js.toast.photoUpdated}]]*/ '',
+      toastPrefsUpdated: /*[[#{js.toast.prefsUpdated}]]*/ '',
+      toastProfileUpdated: /*[[#{js.toast.profileUpdated}]]*/ '',
+      toastError: /*[[#{js.toast.error}]]*/ ''
+    };
+  </script>
+  <script th:src="@{/js/app.js}"></script>
+</body>
+</html>

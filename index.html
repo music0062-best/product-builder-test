@@ -10,6 +10,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VÉRA — AI 스타일 추천 결과</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8171672622704920"
        crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -165,6 +166,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       direction: ltr;
       vertical-align: middle;
     }
+    /* Style preference chips (radio / checkbox) */
+    .pref-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 9999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      border: 1px solid #D5C3BD;
+      background: #FFFFFF;
+      color: #1F1B19;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+    }
+    .pref-chip:hover { background: #F5ECE9; }
+    input:checked + .pref-chip { background: #43241A; border-color: #43241A; color: #FFFFFF; }
+    input[type="checkbox"]:checked + .pref-chip::before { content: '✕'; font-size: 10px; }
+    input:focus-visible + .pref-chip { outline: 2px solid #43241A; outline-offset: 2px; }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface antialiased">
@@ -174,20 +197,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-md">
           <a href="#" class="font-display text-headline-lg text-light-on-surface tracking-tight" data-design-text-token="headline-lg">VÉRA</a>
-          <span class="hidden sm:inline font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">AI 퍼스널 스타일리스트</span>
+          <span class="hidden sm:inline font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="brandSubtitle">AI 퍼스널 스타일리스트</span>
         </div>
 
-        <div class="flex items-center gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm">
+          <!-- Language Toggle (KO / EN) -->
+          <div role="group" id="lang-switcher" data-i18n-aria-label="langSwitcherAria" aria-label="언어 선택" class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-lowest p-0.5">
+            <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant pl-2 pr-1 hidden sm:inline-block" aria-hidden="true">translate</span>
+            <button type="button" data-lang-btn="ko" aria-pressed="true" class="lang-btn px-2 sm:px-2.5 py-1.5 rounded-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-light-primary">KO</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false" class="lang-btn px-2 sm:px-2.5 py-1.5 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-light-primary">EN</button>
+          </div>
+
           <!-- COMPONENT: button-secondary -->
-          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-edit-profile" class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg px-gutter-md md:px-gutter-lg py-2.5 rounded hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="btn-edit-profile" class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md sm:text-label-lg px-gutter-sm sm:px-gutter-md md:px-gutter-lg py-2 sm:py-2.5 rounded hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
-            <span data-design-text-token="label-lg">조건 수정</span>
+            <span data-design-text-token="label-lg" data-i18n="btnEditProfile">조건 수정</span>
           </button>
 
           <!-- COMPONENT: button-with-icon -->
-          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="btn-regenerate" class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-md md:px-gutter-lg py-2.5 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="btn-regenerate" class="inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-md sm:text-label-lg px-gutter-sm sm:px-gutter-md md:px-gutter-lg py-2 sm:py-2.5 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
-            <span data-design-text-token="label-lg">다른 코디</span>
+            <span data-design-text-token="label-lg" data-i18n="btnRegenerate">다른 코디</span>
           </button>
         </div>
       </div>
@@ -197,18 +227,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
 
       <!-- User Info & Body Measurements Input + Occasion Filter Bar -->
-      <section aria-label="사용자 정보 및 신체 치수 입력" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+      <section data-i18n-aria-label="sectionInputAria" aria-label="사용자 정보 및 신체 치수 입력" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
           <!-- Photo Upload + Name/Height/Weight Inputs -->
           <form id="user-measurement-form" class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
             <!-- Photo Upload Preview -->
             <div class="sm:col-span-3 flex items-center gap-gutter-md">
-              <img id="input-photo-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrD2_tn6Q0Hh4YLE3EeDU3Zmm4w87ahwn7RDJfQEfS73lNZtueF_C_6GnV2TW6VoJ-6zWdfMSPHVEYWa7iVxvfG7Ef3ahd9GCxhu6hhS00KH8HP6BRj22E62GA9aH6eZkBNZklGVnQ15kFtSpW-TDDraCfHpjLMtSZ7Alk8s_Pfavx_0Ag8YRaqXxNU20cLs_hE100rKPileblo1Z9RTpp2L8K5a_ic3jZcBtwFCrn9FCgqpr2lSrGYx3rrHbA" alt="업로드한 사용자 참고 사진" class="w-16 h-20 object-cover rounded border border-light-outline-variant shrink-0 bg-light-surface-container-lowest">
+              <img id="input-photo-preview" src="images/user-reference.jpg" data-i18n-alt="photoPreviewAlt" alt="업로드한 사용자 참고 사진" class="w-16 h-20 object-cover rounded border border-light-outline-variant shrink-0 bg-light-surface-container-lowest">
               <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">전신·상반신 사진</span>
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md" data-i18n="photoLabel">전신·상반신 사진</span>
                 <label for="input-photo-file" class="inline-flex items-center gap-gutter-xs cursor-pointer bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-sm py-1.5 font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
                   <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
-                  <span data-design-text-token="label-md">사진 변경</span>
+                  <span data-design-text-token="label-md" data-i18n="photoButton">사진 변경</span>
                 </label>
                 <input id="input-photo-file" type="file" accept="image/*" class="sr-only">
               </div>
@@ -216,19 +246,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <!-- Name -->
             <div class="sm:col-span-3 flex flex-col gap-gutter-xs">
-              <label for="input-user-name" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">이름</label>
-              <input id="input-user-name" type="text" value="김서연" placeholder="이름 입력" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <label for="input-user-name" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="labelName">이름</label>
+              <input id="input-user-name" type="text" value="김서연" data-i18n-placeholder="placeholderName" placeholder="이름 입력" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </div>
 
             <!-- Height (cm) -->
             <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
-              <label for="input-height" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">키 (cm)</label>
+              <label for="input-height" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="labelHeight">키 (cm)</label>
               <input id="input-height" type="number" min="130" max="220" value="168" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </div>
 
             <!-- Weight (kg) -->
             <div class="sm:col-span-2 flex flex-col gap-gutter-xs">
-              <label for="input-weight" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">몸무게 (kg)</label>
+              <label for="input-weight" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="labelWeight">몸무게 (kg)</label>
               <input id="input-weight" type="number" min="30" max="180" value="54" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
             </div>
 
@@ -236,10 +266,62 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="sm:col-span-2">
               <!-- COMPONENT: button-primary -->
               <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" id="btn-apply-measurements" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-md py-2.5 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-                <span data-design-text-token="label-lg">분석 적용</span>
+                <span data-design-text-token="label-lg" data-i18n="btnApply">분석 적용</span>
               </button>
             </div>
           </form>
+        </div>
+
+        <!-- Style Preferences (applied live) -->
+        <div id="style-preferences" class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="prefHeading">스타일 선호</h2>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="prefHint">선택하면 추천이 바로 다시 계산됩니다</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-gutter-md">
+            <!-- Preferred Fit -->
+            <fieldset class="xl:col-span-3 min-w-0">
+              <legend class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" data-i18n="prefFitLabel">선호 핏</legend>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <label><input type="radio" name="pref-fit" value="slim" class="sr-only"><span class="pref-chip font-label" data-i18n="fitSlim">슬림</span></label>
+                <label><input type="radio" name="pref-fit" value="regular" class="sr-only" checked><span class="pref-chip font-label" data-i18n="fitRegular">레귤러</span></label>
+                <label><input type="radio" name="pref-fit" value="relaxed" class="sr-only"><span class="pref-chip font-label" data-i18n="fitRelaxed">오버·릴랙스</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Preferred Color Tone -->
+            <fieldset class="xl:col-span-3 min-w-0">
+              <legend class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" data-i18n="prefToneLabel">선호 컬러 톤</legend>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <label><input type="radio" name="pref-tone" value="warm" class="sr-only" checked><span class="pref-chip font-label" data-i18n="toneWarm">웜 뉴트럴</span></label>
+                <label><input type="radio" name="pref-tone" value="cool" class="sr-only"><span class="pref-chip font-label" data-i18n="toneCool">쿨 톤</span></label>
+                <label><input type="radio" name="pref-tone" value="dark" class="sr-only"><span class="pref-chip font-label" data-i18n="toneDark">모노 다크</span></label>
+                <label><input type="radio" name="pref-tone" value="soft" class="sr-only"><span class="pref-chip font-label" data-i18n="toneSoft">소프트 라이트</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Items to Avoid -->
+            <fieldset class="xl:col-span-4 min-w-0">
+              <legend class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" data-i18n="prefAvoidLabel">피하고 싶은 아이템</legend>
+              <div class="flex flex-wrap gap-gutter-xs">
+                <label><input type="checkbox" name="pref-avoid" value="skirt" class="sr-only"><span class="pref-chip font-label" data-i18n="avoidSkirt">스커트</span></label>
+                <label><input type="checkbox" name="pref-avoid" value="wide" class="sr-only"><span class="pref-chip font-label" data-i18n="avoidWide">와이드 팬츠</span></label>
+                <label><input type="checkbox" name="pref-avoid" value="heels" class="sr-only"><span class="pref-chip font-label" data-i18n="avoidHeels">힐</span></label>
+                <label><input type="checkbox" name="pref-avoid" value="knit" class="sr-only"><span class="pref-chip font-label" data-i18n="avoidKnit">니트</span></label>
+                <label><input type="checkbox" name="pref-avoid" value="denim" class="sr-only"><span class="pref-chip font-label" data-i18n="avoidDenim">데님</span></label>
+              </div>
+            </fieldset>
+
+            <!-- Budget -->
+            <div class="xl:col-span-2 flex flex-col gap-gutter-sm min-w-0">
+              <label for="pref-budget" class="font-label text-label-md text-light-on-surface-variant" data-i18n="prefBudgetLabel">코디 예산 (합계)</label>
+              <select id="pref-budget" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="0" data-i18n="budgetAny">제한 없음</option>
+                <option value="400000" data-i18n="budget400">40만원 이하</option>
+                <option value="300000" data-i18n="budget300">30만원 이하</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         <!-- Live Analysis Summary & Occasion Filter Chips -->
@@ -247,35 +329,35 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-wrap items-center gap-gutter-sm">
             <span id="summary-user-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">김서연님의 체형 분석</span>
             <span id="summary-measurements-badge" class="font-mono text-mono-md text-light-tertiary tabular-nums bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-sm py-0.5" data-design-text-token="mono-md">168cm · 54kg</span>
-            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">상·하체 균형형 실루엣 · 웜 뉴트럴 톤</span>
+            <span id="summary-body-note" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">상·하체 균형형 실루엣 · 웜 뉴트럴 톤</span>
           </div>
 
           <!-- Occasion Filter Chips -->
-          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="상황별 추천 코디">
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" data-i18n-aria-label="occasionTabsAria" aria-label="상황별 추천 코디">
             <!-- COMPONENT: chip-filter-selected -->
             <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" data-look-tab="0" aria-pressed="true" type="button" class="look-tab inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">모던 오피스</span>
+              <span data-design-text-token="label-md" data-i18n="tab0">모던 오피스</span>
             </button>
 
             <!-- COMPONENT: chip-action -->
             <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-look-tab="1" aria-pressed="false" type="button" class="look-tab inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">위켄드 미니멀</span>
+              <span data-design-text-token="label-md" data-i18n="tab1">위켄드 미니멀</span>
             </button>
 
             <!-- COMPONENT: chip-action -->
             <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-look-tab="2" aria-pressed="false" type="button" class="look-tab inline-flex items-center gap-gutter-xs rounded-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label-md">이브닝 데이트</span>
+              <span data-design-text-token="label-md" data-i18n="tab2">이브닝 데이트</span>
             </button>
           </div>
         </div>
       </section>
 
       <!-- Primary Curated Lookbook Grid -->
-      <section aria-label="AI 추천 코디 상세" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <section data-i18n-aria-label="sectionLookDetailAria" aria-label="AI 추천 코디 상세" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         <!-- Left: Editorial Lookbook Photo (5 columns) -->
         <div class="lg:col-span-5 flex flex-col gap-gutter-md">
           <div class="relative bg-light-surface-container rounded-md overflow-hidden border border-light-outline-variant">
-            <img id="hero-look-image" src="https://lh3.googleusercontent.com/aida/ALJJyrDmQFFfFtMHuNljvg8AGjuvnRUyHM1WhScXUffrCEQBOVptMXXEog31QpCHiHWMdheklzMnAdU_epXMyX2DogHm68E11qdCwIZ8qiYxRTa8XqQ1pQ_Z0c3Kx9BxGgJIVymIYeXwOScgReUb0ACqx_IpaVGl7Gx3pevmsMipKwdxA4hrkF_-SYYIywVuiKFKJczfBdDZ8YaAXiWhGGdSwJDpbvQVCY4TrgJNu6hg3w3xuBFuvtebhVFU" alt="모던 오피스 AI 추천 코디 룩북" class="w-full aspect-[3/4] object-cover">
+            <img id="hero-look-image" src="images/look-01-modern-office.jpg" alt="모던 오피스 AI 추천 코디 룩북" class="w-full aspect-[3/4] object-cover">
             <div class="p-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">straighten</span>
@@ -293,7 +375,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center justify-between gap-gutter-md">
               <span id="hero-look-kicker" class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">LOOK 01 · MODERN OFFICE</span>
               <!-- COMPONENT: button-icon -->
-              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-bookmark" aria-label="코디 북마크" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="btn-bookmark" data-i18n-aria-label="btnBookmarkAria" aria-label="코디 북마크" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
                 <span id="bookmark-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
               </button>
             </div>
@@ -308,8 +390,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Garment Breakdown Cards -->
           <div class="flex flex-col gap-gutter-md">
             <div class="flex items-baseline justify-between gap-gutter-sm">
-              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">코디 아이템 구성</h2>
-              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">3 피스 조합</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="garmentHeading">코디 아이템 구성</h2>
+              <span id="garment-sub" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">3 피스 조합</span>
             </div>
 
             <div id="garment-grid" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
@@ -357,9 +439,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <header class="flex items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">palette</span>
-                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">AI 스타일리스트의 착용 팁</h3>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg" data-i18n="tipsHeading">AI 스타일리스트의 착용 팁</h3>
               </div>
-              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">실루엣 &amp; 컬러 가이드</span>
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="tipsSub">실루엣 &amp; 컬러 가이드</span>
             </header>
 
             <p id="hero-styling-tip" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
@@ -368,12 +450,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
               <div class="flex flex-wrap items-center gap-gutter-sm">
-                <span class="font-label text-label-md text-light-on-surface-variant bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-1" data-design-text-token="label-md">추천 컬러: 오트밀 · 차콜 · 에스프레소</span>
+                <span id="hero-color-palette" class="font-label text-label-md text-light-on-surface-variant bg-light-surface-container-lowest border border-light-outline-variant rounded-full px-gutter-md py-1" data-design-text-token="label-md">추천 컬러: 오트밀 · 차콜 · 에스프레소</span>
               </div>
 
               <!-- COMPONENT: button-primary -->
               <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="btn-save-look" class="inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-lg py-2.5 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
-                <span data-design-text-token="label-lg">이 코디 저장하기</span>
+                <span data-design-text-token="label-lg" data-i18n="btnSaveLook">이 코디 저장하기</span>
               </button>
             </footer>
           </article>
@@ -381,22 +463,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Alternative Looks Strip -->
-      <section aria-label="다른 추천 코디 둘러보기" class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
+      <section data-i18n-aria-label="sectionOtherLooksAria" aria-label="다른 추천 코디 둘러보기" class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-md">
         <div class="flex items-baseline justify-between gap-gutter-sm">
-          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">함께 추천된 다른 코디</h2>
-          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">카드를 눌러 상세 코디를 전환하세요</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" data-i18n="otherLooksHeading">함께 추천된 다른 코디</h2>
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md" data-i18n="otherLooksSub">카드를 눌러 상세 코디를 전환하세요</span>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
           <!-- COMPONENT: card-interactive-2 -->
           <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-look-card="0" class="look-card h-full group bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDmQFFfFtMHuNljvg8AGjuvnRUyHM1WhScXUffrCEQBOVptMXXEog31QpCHiHWMdheklzMnAdU_epXMyX2DogHm68E11qdCwIZ8qiYxRTa8XqQ1pQ_Z0c3Kx9BxGgJIVymIYeXwOScgReUb0ACqx_IpaVGl7Gx3pevmsMipKwdxA4hrkF_-SYYIywVuiKFKJczfBdDZ8YaAXiWhGGdSwJDpbvQVCY4TrgJNu6hg3w3xuBFuvtebhVFU" alt="Look 01 모던 오피스" class="w-16 h-20 object-cover rounded shrink-0">
+            <img src="images/look-01-modern-office.jpg" data-i18n-alt="card0Alt" alt="Look 01 모던 오피스" class="w-16 h-20 object-cover rounded shrink-0">
             <div class="flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center justify-between gap-gutter-sm">
-                <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md">Look 01 · 모던 오피스</h3>
-                <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">96%</span>
+                <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md" data-i18n="card0Title">Look 01 · 모던 오피스</h3>
+                <span class="flex items-center gap-gutter-xs shrink-0"><span class="look-card-best hidden font-mono text-[10px] leading-4 bg-light-tertiary text-light-on-tertiary rounded-full px-1.5" data-i18n="bestBadge">BEST</span><span class="look-card-score font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">96%</span></span>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              <p class="look-card-desc font-body text-body-md text-light-on-surface-variant line-clamp-2" data-design-text-token="body-md">
                 오트밀 블레이저와 와이드 슬랙스
               </p>
             </div>
@@ -404,13 +486,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- COMPONENT: card-interactive-2 -->
           <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-look-card="1" class="look-card h-full group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAljs8pEEClg1nFu-zra8rBnqB6Pn5vB-dA00fJschbXrp0Lshh8C6TAH9el1sGSexgoV7G6CAURbqgRHwQ4zCuwGOPkzJmslOLYoD8f2HvLwpbMLPNHqFtgYKn02zaMksvdRhQFH4HK_aiw1rNiM95Ji0YbeLvAHyRlJpW5kXfUJwjnWyLbr7XBZNa5Q6BFPG4laFMOqVAvRSIS4GmTSRxURclNKQ3yUqDMJTJDtbCz3fY92zbv4v_Pw" alt="Look 02 위켄드 미니멀" class="w-16 h-20 object-cover rounded shrink-0">
+            <img src="images/look-02-weekend-minimal.jpg" data-i18n-alt="card1Alt" alt="Look 02 위켄드 미니멀" class="w-16 h-20 object-cover rounded shrink-0">
             <div class="flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center justify-between gap-gutter-sm">
-                <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md">Look 02 · 위켄드 미니멀</h3>
-                <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">93%</span>
+                <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md" data-i18n="card1Title">Look 02 · 위켄드 미니멀</h3>
+                <span class="flex items-center gap-gutter-xs shrink-0"><span class="look-card-best hidden font-mono text-[10px] leading-4 bg-light-tertiary text-light-on-tertiary rounded-full px-1.5" data-i18n="bestBadge">BEST</span><span class="look-card-score font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">93%</span></span>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              <p class="look-card-desc font-body text-body-md text-light-on-surface-variant line-clamp-2" data-design-text-token="body-md">
                 린넨 셔츠와 에크루 스트레이트 데님
               </p>
             </div>
@@ -418,13 +500,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- COMPONENT: card-interactive-2 -->
           <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-look-card="2" class="look-card h-full group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYJc2rtbI_i03R_vq2m2JKTkWHIwUR0yqXFkzNXWvVtmL6jcO0O9YgAgEUqI6gRL4xaSTcDI1KvdcO9gAQM_IUpMUcMKsAZFSxFpOxoFxrfL_pUKDdK8xrtytje9SqDal-il_RJRSg8OtRDWoyk4SJhCt95FYFA5qQWnyq0TjB-TDOohpG40W0iSuPXKNdVxOcFCHnfi15AYo3aVgDTHepuSB3N4TczEmceIeWR-9D3f-IppgP9gwRtw" alt="Look 03 이브닝 데이트" class="w-16 h-20 object-cover rounded shrink-0">
+            <img src="images/look-03-evening-date.jpg" data-i18n-alt="card2Alt" alt="Look 03 이브닝 데이트" class="w-16 h-20 object-cover rounded shrink-0">
             <div class="flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center justify-between gap-gutter-sm">
-                <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md">Look 03 · 이브닝 데이트</h3>
-                <span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">94%</span>
+                <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md" data-i18n="card2Title">Look 03 · 이브닝 데이트</h3>
+                <span class="flex items-center gap-gutter-xs shrink-0"><span class="look-card-best hidden font-mono text-[10px] leading-4 bg-light-tertiary text-light-on-tertiary rounded-full px-1.5" data-i18n="bestBadge">BEST</span><span class="look-card-score font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">94%</span></span>
               </header>
-              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              <p class="look-card-desc font-body text-body-md text-light-on-surface-variant line-clamp-2" data-design-text-token="body-md">
                 드레이프 블라우스와 새틴 미디 스커트
               </p>
             </div>
@@ -436,61 +518,464 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Subtle Status Toast -->
     <div id="toast-banner" role="status" aria-live="polite" class="hidden fixed bottom-gutter-lg right-gutter-lg z-40 bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md rounded-md shadow-sm flex items-center gap-gutter-sm">
       <span class="material-symbols-outlined text-[18px] text-light-inverse-primary" aria-hidden="true">check_circle</span>
-      <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md">코디가 저장되었습니다.</span>
+      <span id="toast-message" class="font-label text-label-md" data-design-text-token="label-md" data-i18n="toastDefault">코디가 저장되었습니다.</span>
     </div>
   </div>
 
   <script data-stitch-original-script="b64088bc6380d5a0===../../images/look_01_office.jpg|||b5c4b118830f58a3===../../images/look_02_weekend.jpg|||386c946518546e67===../../images/look_03_evening.jpg">
     (function () {
+      const i18n = {
+        ko: {
+          pageTitle: 'VÉRA — AI 스타일 추천 결과',
+          langSwitcherAria: '언어 선택',
+          brandSubtitle: 'AI 퍼스널 스타일리스트',
+          btnEditProfile: '조건 수정',
+          btnRegenerate: '다른 코디',
+          sectionInputAria: '사용자 정보 및 신체 치수 입력',
+          photoPreviewAlt: '업로드한 사용자 참고 사진',
+          photoLabel: '전신·상반신 사진',
+          photoButton: '사진 변경',
+          labelName: '이름',
+          placeholderName: '이름 입력',
+          defaultName: '김서연',
+          fallbackName: '고객',
+          labelHeight: '키 (cm)',
+          labelWeight: '몸무게 (kg)',
+          btnApply: '분석 적용',
+          prefHeading: '스타일 선호',
+          prefHint: '선택하면 추천이 바로 다시 계산됩니다',
+          prefFitLabel: '선호 핏',
+          fitSlim: '슬림',
+          fitRegular: '레귤러',
+          fitRelaxed: '오버·릴랙스',
+          prefToneLabel: '선호 컬러 톤',
+          toneWarm: '웜 뉴트럴',
+          toneCool: '쿨 톤',
+          toneDark: '모노 다크',
+          toneSoft: '소프트 라이트',
+          prefAvoidLabel: '피하고 싶은 아이템',
+          avoidSkirt: '스커트',
+          avoidWide: '와이드 팬츠',
+          avoidHeels: '힐',
+          avoidKnit: '니트',
+          avoidDenim: '데님',
+          prefBudgetLabel: '코디 예산 (합계)',
+          budgetAny: '제한 없음',
+          budget400: '40만원 이하',
+          budget300: '30만원 이하',
+          occasionTabsAria: '상황별 추천 코디',
+          tab0: '모던 오피스',
+          tab1: '위켄드 미니멀',
+          tab2: '이브닝 데이트',
+          sectionLookDetailAria: 'AI 추천 코디 상세',
+          btnBookmarkAria: '코디 북마크',
+          garmentHeading: '코디 아이템 구성',
+          tipsHeading: 'AI 스타일리스트의 착용 팁',
+          tipsSub: '실루엣 & 컬러 가이드',
+          btnSaveLook: '이 코디 저장하기',
+          sectionOtherLooksAria: '다른 추천 코디 둘러보기',
+          otherLooksHeading: '함께 추천된 다른 코디',
+          otherLooksSub: '카드를 눌러 상세 코디를 전환하세요',
+          bestBadge: 'BEST',
+          card0Alt: 'Look 01 모던 오피스',
+          card0Title: 'Look 01 · 모던 오피스',
+          card1Alt: 'Look 02 위켄드 미니멀',
+          card1Title: 'Look 02 · 위켄드 미니멀',
+          card2Alt: 'Look 03 이브닝 데이트',
+          card2Title: 'Look 03 · 이브닝 데이트',
+          toastDefault: '코디가 저장되었습니다.',
+          toastUnsaved: '코디 저장이 해제되었습니다.',
+          toastSaved: '내 옷장에 코디가 저장되었습니다.',
+          toastNextLook: '새로운 추천 코디로 전환했습니다.',
+          toastPhotoUpdated: '참고 사진이 업데이트되었습니다.',
+          toastLangChanged: '한국어로 전환되었습니다.',
+          toastPrefsUpdated: '선호 조건을 반영해 추천을 다시 계산했습니다.',
+          heightLabels: { petite: '아담한 키', average: '평균 키', tall: '큰 키' },
+          frameLabels: { slim: '슬림형', balanced: '균형형', curvy: '곡선형', full: '볼륨형' },
+          toneNotes: { warm: '웜 뉴트럴 톤', cool: '쿨 톤', dark: '모노 다크 톤', soft: '소프트 라이트 톤' },
+          fitTags: {
+            petite: '하이웨이스트로 다리 라인 연장',
+            tall: '롱 기장으로 큰 키 비율 활용',
+            slim: '레이어링으로 볼륨 보완',
+            curvy: '허리 라인을 살린 곡선 실루엣',
+            full: '세로 라인으로 시선 분산',
+            balanced: '균형 잡힌 기본 실루엣'
+          },
+          bodyTips: {
+            petite: '아담한 키에는 하의와 슈즈 컬러를 비슷하게 맞추면 다리 라인이 끊기지 않아 키가 더 커 보입니다.',
+            tall: '큰 키는 롱 기장 아이템과 볼륨 있는 하의를 부담 없이 소화할 수 있으니 비율을 과감하게 활용해 보세요.',
+            slim: '슬림한 체형은 얇은 아이템을 겹쳐 입어 상체에 자연스러운 볼륨을 더하면 한층 안정감 있어 보입니다.',
+            curvy: '곡선형 체형은 허리선을 가볍게 잡아주는 연출로 실루엣의 장점을 살리는 것이 좋습니다.',
+            full: '볼륨형 체형은 V넥이나 앞여밈을 열어 세로 라인을 만들고, 몸에 붙지 않는 일자 핏을 고르면 훨씬 슬림해 보입니다.',
+            balanced: '균형 잡힌 체형이라 대부분의 핏을 소화할 수 있으니, 한 아이템에만 포인트를 주어 완성도를 높여 보세요.'
+          },
+          reasonLabels: { body: '체형 맞춤', fit: '선호 핏', tone: '선호 톤' },
+          avoidedNote: '조건에 맞는 대체 아이템이 없어요',
+          recommendedColorsPrefix: '추천 컬러: ',
+          formatSummaryTitle: function (name) {
+            return name + '님의 체형 분석';
+          },
+          formatBodyNote: function (height, frame, tone) {
+            return height + ' · ' + frame + ' 실루엣 · ' + tone;
+          },
+          formatSummary: function (h, w, frame, tail) {
+            return h + 'cm · ' + w + 'kg ' + frame + ' 체형에 맞춰 ' + tail;
+          },
+          formatGarmentSub: function (count, total, over) {
+            return count + ' 피스 조합 · 합계 ' + total + (over ? ' · 예산 초과' : '');
+          },
+          formatProfileUpdated: function (name, height, weight, lookNo) {
+            return name + '님(' + height + 'cm · ' + weight + 'kg) 기준으로 분석했어요. 가장 잘 맞는 코디는 Look 0' + lookNo + '입니다.';
+          }
+        },
+        en: {
+          pageTitle: 'VÉRA — AI Style Recommendations',
+          langSwitcherAria: 'Language selector',
+          brandSubtitle: 'AI Personal Stylist',
+          btnEditProfile: 'Edit Profile',
+          btnRegenerate: 'Next Look',
+          sectionInputAria: 'User profile and body measurements',
+          photoPreviewAlt: 'Uploaded user reference photo',
+          photoLabel: 'Full / Half-body Photo',
+          photoButton: 'Change Photo',
+          labelName: 'Name',
+          placeholderName: 'Enter your name',
+          defaultName: 'Seoyeon Kim',
+          fallbackName: 'Guest',
+          labelHeight: 'Height (cm)',
+          labelWeight: 'Weight (kg)',
+          btnApply: 'Apply Analysis',
+          prefHeading: 'Style Preferences',
+          prefHint: 'Recommendations update as you choose',
+          prefFitLabel: 'Preferred Fit',
+          fitSlim: 'Slim',
+          fitRegular: 'Regular',
+          fitRelaxed: 'Relaxed',
+          prefToneLabel: 'Color Tone',
+          toneWarm: 'Warm Neutral',
+          toneCool: 'Cool',
+          toneDark: 'Mono Dark',
+          toneSoft: 'Soft Light',
+          prefAvoidLabel: 'Items to Avoid',
+          avoidSkirt: 'Skirts',
+          avoidWide: 'Wide-leg',
+          avoidHeels: 'Heels',
+          avoidKnit: 'Knits',
+          avoidDenim: 'Denim',
+          prefBudgetLabel: 'Outfit Budget (Total)',
+          budgetAny: 'No limit',
+          budget400: 'Under ₩400,000',
+          budget300: 'Under ₩300,000',
+          occasionTabsAria: 'Recommended outfits by occasion',
+          tab0: 'Modern Office',
+          tab1: 'Weekend Minimal',
+          tab2: 'Evening Date',
+          sectionLookDetailAria: 'AI recommended outfit details',
+          btnBookmarkAria: 'Bookmark outfit',
+          garmentHeading: 'Outfit Breakdown',
+          tipsHeading: "AI Stylist's Wearing Tips",
+          tipsSub: 'Silhouette & Color Guide',
+          btnSaveLook: 'Save This Look',
+          sectionOtherLooksAria: 'Explore other recommended outfits',
+          otherLooksHeading: 'More Curated Looks',
+          otherLooksSub: 'Select a card to preview full look details',
+          bestBadge: 'BEST',
+          card0Alt: 'Look 01 Modern Office',
+          card0Title: 'Look 01 · Modern Office',
+          card1Alt: 'Look 02 Weekend Minimal',
+          card1Title: 'Look 02 · Weekend Minimal',
+          card2Alt: 'Look 03 Evening Date',
+          card2Title: 'Look 03 · Evening Date',
+          toastDefault: 'Look saved.',
+          toastUnsaved: 'Removed from saved looks.',
+          toastSaved: 'Look saved to your wardrobe.',
+          toastNextLook: 'Switched to the next recommended look.',
+          toastPhotoUpdated: 'Reference photo updated.',
+          toastLangChanged: 'Language switched to English.',
+          toastPrefsUpdated: 'Recommendations updated for your preferences.',
+          heightLabels: { petite: 'Petite', average: 'Average height', tall: 'Tall' },
+          frameLabels: { slim: 'Slim', balanced: 'Balanced', curvy: 'Curvy', full: 'Full-figured' },
+          toneNotes: { warm: 'Warm Neutral Tone', cool: 'Cool Tone', dark: 'Mono Dark Tone', soft: 'Soft Light Tone' },
+          fitTags: {
+            petite: 'High-Waist Leg Lengthening',
+            tall: 'Long Lines for Tall Proportions',
+            slim: 'Layered Volume Balance',
+            curvy: 'Waist-Defined Curved Silhouette',
+            full: 'Vertical Lines that Streamline',
+            balanced: 'Balanced Core Silhouette'
+          },
+          bodyTips: {
+            petite: 'For a petite frame, matching the color of your bottoms and shoes keeps the leg line unbroken so you look taller.',
+            tall: 'A tall frame carries longline pieces and voluminous bottoms easily, so play boldly with proportion.',
+            slim: 'For a slim frame, layering light pieces adds natural volume to the upper body for a more grounded look.',
+            curvy: 'For a curvy frame, gently defining the waist brings out the best of your silhouette.',
+            full: 'For a fuller frame, open V-necks or fronts create a vertical line, and straight cuts that skim the body look much leaner.',
+            balanced: 'With balanced proportions you can wear most fits — add one accent piece to elevate the look.'
+          },
+          reasonLabels: { body: 'Body match', fit: 'Your fit', tone: 'Your tone' },
+          avoidedNote: 'No alternative matched your filters',
+          recommendedColorsPrefix: 'Recommended Colors: ',
+          formatSummaryTitle: function (name) {
+            return name + "'s Body Analysis";
+          },
+          formatBodyNote: function (height, frame, tone) {
+            return height + ' · ' + frame + ' Silhouette · ' + tone;
+          },
+          formatSummary: function (h, w, frame, tail) {
+            return 'Tailored for your ' + h + 'cm · ' + w + 'kg ' + frame.toLowerCase() + ' frame, ' + tail;
+          },
+          formatGarmentSub: function (count, total, over) {
+            return count + '-Piece Set · Total ' + total + (over ? ' · Over budget' : '');
+          },
+          formatProfileUpdated: function (name, height, weight, lookNo) {
+            return 'Analyzed for ' + name + ' (' + height + 'cm · ' + weight + 'kg). Best match: Look 0' + lookNo + '.';
+          }
+        }
+      };
+
+      // Candidate item factory.
+      // fit: 'slim' | 'regular' | 'relaxed' | null (shoes — fit-neutral)
+      // tone: 'warm' | 'cool' | 'dark' | 'soft'
+      // good: body types this item flatters (height: petite/average/tall, frame: slim/balanced/curvy/full)
+      // cat: categories the user can choose to avoid (skirt/wide/heels/knit/denim)
+      // ko/en: [name, description, color]
+      function item(fit, tone, good, cat, price, ko, en) {
+        return { fit: fit, tone: tone, good: good, cat: cat, price: price, ko: ko, en: en };
+      }
+
       const looks = [
         {
           kicker: 'LOOK 01 · MODERN OFFICE',
-          title: 'Tailored Oatmeal & Charcoal',
-          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDmQFFfFtMHuNljvg8AGjuvnRUyHM1WhScXUffrCEQBOVptMXXEog31QpCHiHWMdheklzMnAdU_epXMyX2DogHm68E11qdCwIZ8qiYxRTa8XqQ1pQ_Z0c3Kx9BxGgJIVymIYeXwOScgReUb0ACqx_IpaVGl7Gx3pevmsMipKwdxA4hrkF_-SYYIywVuiKFKJczfBdDZ8YaAXiWhGGdSwJDpbvQVCY4TrgJNu6hg3w3xuBFuvtebhVFU',
-          alt: '모던 오피스 AI 추천 코디 룩북',
-          fitTag: '하이웨이스트 비율 보완',
-          match: 'MATCH 96%',
-          summary: '168cm · 54kg 체형에 맞춰 어깨선이 자연스럽게 떨어지는 블레이저와 하이웨이스트 슬랙스를 매치해 지적이고 부드러운 인상을 완성했습니다.',
-          tip: '이너 니트는 슬랙스 안으로 가볍게 넣어 허리선을 높여주고, 블레이저 소매를 한 번 걷어 손목을 드러내면 전체 비율이 훨씬 경쾌해 보입니다. 슈즈는 앞코가 둥글지 않은 스퀘어 토 로퍼를 추천합니다.',
-          items: [
-            { tag: 'OUTER · 01', name: '세미 오버핏 울 블레이저', desc: '과하지 않은 드롭 숄더와 힙을 살짝 덮는 기장으로 상체 비율을 깔끔하게 정돈합니다.' },
-            { tag: 'TOP · 02', name: '아이보리 파인 리브 니트', desc: '목선이 답답해 보이지 않는 보트넥 라인으로 얼굴 톤을 한층 화사하게 밝혀줍니다.' },
-            { tag: 'BOTTOM · 03', name: '핀턱 와이드 슬랙스', desc: '발등을 살짝 덮는 롱 기장과 세로 주름이 하체 라인을 길고 곧게 연출합니다.' }
+          titleWord: 'Tailored',
+          titleSlots: [0, 2],
+          image: 'images/look-01-modern-office.jpg',
+          ko: {
+            alt: '모던 오피스 AI 추천 코디 룩북',
+            tail: '구조감 있는 아우터와 정돈된 하의를 매치해 지적이고 부드러운 오피스 룩을 완성했습니다.',
+            tip: '이너는 하의 안으로 가볍게 넣어 허리선을 높여주고, 아우터 소매를 한 번 걷어 손목을 드러내면 전체 비율이 훨씬 경쾌해 보입니다. 슈즈는 앞코가 둥글지 않은 스퀘어 토 로퍼를 추천합니다.'
+          },
+          en: {
+            alt: 'Modern Office AI recommended lookbook',
+            tail: 'a structured outer layer paired with clean, polished bottoms creates a refined yet approachable office look.',
+            tip: 'Lightly tuck your top into the bottoms to raise the waistline, and roll the outer cuffs once to show your wrists for a lighter proportion. Square-toe loafers finish the look cleanly.'
+          },
+          slots: [
+            { tag: 'OUTER', items: [
+              item('relaxed', 'warm', ['tall', 'balanced'], [], 189000,
+                ['세미 오버핏 울 블레이저', '과하지 않은 드롭 숄더와 힙을 살짝 덮는 기장으로 상체 비율을 깔끔하게 정돈합니다.', '오트밀'],
+                ['Semi-Oversized Wool Blazer', 'Subtle dropped shoulders and a hip-skimming length cleanly frame your upper-body proportions.', 'Oatmeal']),
+              item('slim', 'dark', ['petite', 'curvy'], [], 159000,
+                ['크롭 테일러드 재킷', '허리 위에서 끝나는 짧은 기장이 허리선을 높여 하체를 길어 보이게 합니다.', '차콜'],
+                ['Cropped Tailored Jacket', 'A cropped length that ends above the waist raises the waistline and lengthens the legs.', 'Charcoal']),
+              item('regular', 'cool', ['tall', 'full'], [], 219000,
+                ['롱 싱글 울 블레이저', '엉덩이를 덮는 긴 기장과 일자 라인이 세로 흐름을 만들어 실루엣을 슬림하게 정리합니다.', '네이비'],
+                ['Longline Single-Breasted Blazer', 'A hip-covering length and straight line create a vertical flow that streamlines the silhouette.', 'Navy'])
+            ] },
+            { tag: 'TOP', items: [
+              item('regular', 'soft', ['balanced', 'slim'], ['knit'], 69000,
+                ['아이보리 파인 리브 니트', '목선이 답답해 보이지 않는 보트넥 라인으로 얼굴 톤을 한층 화사하게 밝혀줍니다.', '아이보리'],
+                ['Ivory Fine-Ribbed Knit', 'An airy boat neckline keeps the collar area open and brightens your complexion.', 'Ivory']),
+              item('regular', 'warm', ['petite', 'curvy', 'full'], [], 79000,
+                ['샴페인 V넥 블라우스', '깊지 않은 V넥이 목선을 길게 빼주고 은은한 광택이 얼굴을 환하게 밝혀줍니다.', '샴페인'],
+                ['Champagne V-Neck Blouse', 'A modest V-neck elongates the neckline while a soft sheen brightens your face.', 'Champagne']),
+              item('slim', 'cool', ['slim', 'tall'], [], 39000,
+                ['그레이 하이넥 저지 톱', '몸을 매끄럽게 감싸는 하이넥이 아우터 안에서 깔끔한 레이어링을 만들어 줍니다.', '그레이'],
+                ['Grey High-Neck Jersey Top', 'A smooth high neck layers cleanly under outerwear for a sleek finish.', 'Grey'])
+            ] },
+            { tag: 'BOTTOM', items: [
+              item('relaxed', 'dark', ['tall', 'curvy', 'full'], ['wide'], 99000,
+                ['핀턱 와이드 슬랙스', '발등을 살짝 덮는 롱 기장과 세로 주름이 하체 라인을 길고 곧게 연출합니다.', '차콜'],
+                ['Pintuck Wide-Leg Trousers', 'A full-length drape over the instep and vertical pleats elongate and streamline the leg line.', 'Charcoal']),
+              item('regular', 'warm', ['petite', 'balanced', 'slim'], [], 89000,
+                ['하이웨이스트 테이퍼드 슬랙스', '높은 허리선과 발목으로 갈수록 좁아지는 라인이 다리를 길고 가벼워 보이게 합니다.', '에스프레소'],
+                ['High-Waist Tapered Trousers', 'A high rise and gently narrowing leg make the legs look longer and lighter.', 'Espresso']),
+              item('slim', 'cool', ['curvy', 'balanced'], ['skirt'], 79000,
+                ['그레이 펜슬 미디 스커트', '허리부터 무릎 아래까지 매끄럽게 떨어지는 라인이 곡선 실루엣을 단정하게 살려줍니다.', '그레이'],
+                ['Grey Pencil Midi Skirt', 'A smooth line from waist to below the knee neatly highlights a curved silhouette.', 'Grey'])
+            ] }
           ]
         },
         {
           kicker: 'LOOK 02 · WEEKEND MINIMAL',
-          title: 'Relaxed Linen & Ecru Denim',
-          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAljs8pEEClg1nFu-zra8rBnqB6Pn5vB-dA00fJschbXrp0Lshh8C6TAH9el1sGSexgoV7G6CAURbqgRHwQ4zCuwGOPkzJmslOLYoD8f2HvLwpbMLPNHqFtgYKn02zaMksvdRhQFH4HK_aiw1rNiM95Ji0YbeLvAHyRlJpW5kXfUJwjnWyLbr7XBZNa5Q6BFPG4laFMOqVAvRSIS4GmTSRxURclNKQ3yUqDMJTJDtbCz3fY92zbv4v_Pw',
-          alt: '위켄드 미니멀 AI 추천 코디 룩북',
-          fitTag: '자연스러운 세로 실루엣',
-          match: 'MATCH 93%',
-          summary: '주말 외출에 어울리는 샌드 베이지 린넨 셔츠와 에크루 스트레이트 데님 조합으로 168cm 키가 한층 길어 보이는 효과를 줍니다.',
-          tip: '셔츠 단추를 위에서 두 개 정도 자연스럽게 풀고, 앞섬만 데님 안으로 살짝 넣어 프렌치 턱으로 연출하면 편안하면서도 비율이 무너지지 않습니다.',
-          items: [
-            { tag: 'TOP · 01', name: '샌드 워시드 린넨 셔츠', desc: '통기성이 좋은 내추럴 린넨 소재가 자연스러운 주름과 여유 있는 핏을 만듭니다.' },
-            { tag: 'BOTTOM · 02', name: '에크루 스트레이트 데님', desc: '허벅지부터 발목까지 일자로 떨어지는 스트레이트 핏이 다리 라인을 매끄럽게 보정합니다.' },
-            { tag: 'SHOES · 03', name: '에스프레소 스웨이드 로퍼', desc: '밝은 상하의에 딥 브라운 컬러로 무게감을 잡아주어 전체 룩을 안정감 있게 마무리합니다.' }
+          titleWord: 'Relaxed',
+          titleSlots: [0, 1],
+          image: 'images/look-02-weekend-minimal.jpg',
+          ko: {
+            alt: '위켄드 미니멀 AI 추천 코디 룩북',
+            tail: '주말 외출에 어울리는 편안한 소재와 내추럴한 컬러로 힘을 뺀 듯 세련된 무드를 연출했습니다.',
+            tip: '상의 앞여밈을 자연스럽게 열고 앞부분만 하의 안으로 살짝 넣는 프렌치 턱으로 연출하면 편안하면서도 비율이 무너지지 않습니다.'
+          },
+          en: {
+            alt: 'Weekend Minimal AI recommended lookbook',
+            tail: 'relaxed fabrics and natural tones deliver an effortless, polished weekend mood.',
+            tip: 'Leave the front slightly open and try a relaxed French tuck at the front — comfortable without losing waist definition.'
+          },
+          slots: [
+            { tag: 'TOP', items: [
+              item('relaxed', 'warm', ['slim', 'tall', 'balanced'], [], 79000,
+                ['샌드 워시드 린넨 셔츠', '통기성이 좋은 내추럴 린넨 소재가 자연스러운 주름과 여유 있는 핏을 만듭니다.', '샌드 베이지'],
+                ['Sand Washed Linen Shirt', 'Breathable natural linen delivers effortless texture and a relaxed, flattering drape.', 'Sand Beige']),
+              item('slim', 'soft', ['petite', 'curvy'], ['knit'], 59000,
+                ['크롭 코튼 카디건', '짧은 기장과 몸에 맞는 핏이 상체를 컴팩트하게 정리해 비율을 높여줍니다.', '크림'],
+                ['Cropped Cotton Cardigan', 'A short length and close fit keep the upper body compact for a higher proportion.', 'Cream']),
+              item('relaxed', 'cool', ['full', 'tall'], [], 49000,
+                ['네이비 스트라이프 오버 셔츠', '세로 스트라이프가 시선을 위아래로 이끌어 여유 있는 핏에서도 날씬해 보입니다.', '네이비'],
+                ['Navy Striped Overshirt', 'Vertical stripes draw the eye up and down, keeping a relaxed fit looking lean.', 'Navy'])
+            ] },
+            { tag: 'BOTTOM', items: [
+              item('regular', 'soft', ['balanced', 'petite', 'tall'], ['denim'], 89000,
+                ['에크루 스트레이트 데님', '허벅지부터 발목까지 일자로 떨어지는 스트레이트 핏이 다리 라인을 매끄럽게 보정합니다.', '에크루'],
+                ['Ecru Straight-Leg Denim', 'A clean straight cut from thigh to ankle smooths and lengthens your leg line.', 'Ecru']),
+              item('relaxed', 'dark', ['curvy', 'full', 'tall'], ['wide'], 69000,
+                ['차콜 와이드 코튼 팬츠', '허리부터 여유 있게 떨어지는 와이드 핏이 하체 라인을 자연스럽게 커버합니다.', '차콜'],
+                ['Charcoal Wide Cotton Trousers', 'A roomy wide leg falling from the waist naturally skims the lower body.', 'Charcoal']),
+              item('regular', 'warm', ['slim', 'petite'], ['skirt'], 65000,
+                ['카멜 플리츠 미디 스커트', '움직임에 따라 퍼지는 플리츠가 하체에 볼륨을 더하고 경쾌한 인상을 줍니다.', '카멜'],
+                ['Camel Pleated Midi Skirt', 'Pleats that swing with movement add lower-body volume and a light, playful feel.', 'Camel'])
+            ] },
+            { tag: 'SHOES', items: [
+              item(null, 'warm', ['balanced', 'tall', 'curvy'], [], 129000,
+                ['에스프레소 스웨이드 로퍼', '밝은 상하의에 딥 브라운 컬러로 무게감을 잡아주어 전체 룩을 안정감 있게 마무리합니다.', '에스프레소'],
+                ['Espresso Suede Loafers', 'Rich deep brown anchors the light tonal palette for a grounded, polished finish.', 'Espresso']),
+              item(null, 'soft', ['petite', 'slim', 'full'], [], 99000,
+                ['화이트 레더 스니커즈', '깨끗한 화이트 컬러가 룩 전체를 가볍게 만들어 캐주얼한 무드를 완성합니다.', '화이트'],
+                ['White Leather Sneakers', 'Clean white keeps the whole look light and completes a casual mood.', 'White']),
+              item(null, 'cool', ['tall', 'full'], [], 49000,
+                ['그레이 캔버스 슬립온', '발등이 낮은 슬립온이 편안하면서도 군더더기 없는 실루엣을 만듭니다.', '라이트 그레이'],
+                ['Grey Canvas Slip-Ons', 'Low-cut slip-ons stay comfortable while keeping the silhouette clean.', 'Light Grey'])
+            ] }
           ]
         },
         {
           kicker: 'LOOK 03 · EVENING DATE',
-          title: 'Draped Espresso & Cream Satin',
-          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDYJc2rtbI_i03R_vq2m2JKTkWHIwUR0yqXFkzNXWvVtmL6jcO0O9YgAgEUqI6gRL4xaSTcDI1KvdcO9gAQM_IUpMUcMKsAZFSxFpOxoFxrfL_pUKDdK8xrtytje9SqDal-il_RJRSg8OtRDWoyk4SJhCt95FYFA5qQWnyq0TjB-TDOohpG40W0iSuPXKNdVxOcFCHnfi15AYo3aVgDTHepuSB3N4TczEmceIeWR-9D3f-IppgP9gwRtw',
-          alt: '이브닝 데이트 AI 추천 코디 룩북',
-          fitTag: '유연한 곡선 실루엣',
-          match: 'MATCH 94%',
-          summary: '저녁 약속을 위해 에스프레소 브라운 드레이프 블라우스와 크림 새틴 미디 스커트를 조합해 우아하고 여성스러운 분위기를 강조했습니다.',
-          tip: '상·하의 모두 유연한 실루엣이므로 발목이 드러나는 뮬이나 슬링백을 신어 시선을 아래로 가볍게 빼주는 것이 좋습니다. 골드 톤의 작은 이어링을 더해 포인트를 주세요.',
-          items: [
-            { tag: 'TOP · 01', name: '에스프레소 드레이프 블라우스', desc: '자연스러운 넥라인 드레이프가 상체를 여리하고 우아하게 감싸줍니다.' },
-            { tag: 'BOTTOM · 02', name: '크림 새틴 미디 스커트', desc: '움직일 때마다 은은하게 빛나는 바이어스 컷 스커트가 골반 라인을 따라 유연하게 떨어집니다.' },
-            { tag: 'SHOES · 03', name: '미니멀 스트랩 뮬', desc: '발등이 시원하게 드러나는 로우 힐 뮬로 종아리 라인을 길어 보이게 합니다.' }
+          titleWord: 'Evening',
+          titleSlots: [0, 1],
+          image: 'images/look-03-evening-date.jpg',
+          ko: {
+            alt: '이브닝 데이트 AI 추천 코디 룩북',
+            tail: '유연하게 흐르는 소재와 은은한 광택으로 저녁 약속에 어울리는 우아한 분위기를 강조했습니다.',
+            tip: '골드 톤의 작은 이어링과 슬림한 체인 백을 더해 포인트를 주세요. 상·하의 컬러 대비를 줄이면 한층 우아한 무드가 됩니다.'
+          },
+          en: {
+            alt: 'Evening Date AI recommended lookbook',
+            tail: 'fluid fabrics and a soft sheen highlight an elegant mood made for evening plans.',
+            tip: 'Add small gold-tone earrings and a slim chain bag as accents. Keeping contrast between top and bottom low makes the mood even more elegant.'
+          },
+          slots: [
+            { tag: 'TOP', items: [
+              item('relaxed', 'warm', ['slim', 'balanced', 'curvy'], [], 89000,
+                ['에스프레소 드레이프 블라우스', '자연스러운 넥라인 드레이프가 상체를 여리하고 우아하게 감싸줍니다.', '에스프레소'],
+                ['Espresso Draped Blouse', 'Fluid neckline draping softens the upper frame with quiet sophistication.', 'Espresso']),
+              item('slim', 'dark', ['petite', 'tall', 'balanced'], ['knit'], 69000,
+                ['블랙 스퀘어넥 니트 톱', '각진 스퀘어 넥라인이 쇄골을 드러내 상체를 깔끔하고 시원해 보이게 합니다.', '블랙'],
+                ['Black Square-Neck Knit Top', 'A square neckline reveals the collarbones for a clean, open upper body.', 'Black']),
+              item('regular', 'cool', ['curvy', 'full'], [], 79000,
+                ['네이비 랩 블라우스', '앞에서 교차되는 랩 디테일이 V라인을 만들고 허리선을 자연스럽게 잡아줍니다.', '네이비'],
+                ['Navy Wrap Blouse', 'A crossover wrap creates a V-line and gently defines the waist.', 'Navy'])
+            ] },
+            { tag: 'BOTTOM', items: [
+              item('regular', 'soft', ['slim', 'balanced', 'tall'], ['skirt'], 99000,
+                ['크림 새틴 미디 스커트', '움직일 때마다 은은하게 빛나는 바이어스 컷 스커트가 골반 라인을 따라 유연하게 떨어집니다.', '크림'],
+                ['Cream Satin Midi Skirt', 'A bias-cut skirt catches subtle light in motion and skims smoothly over the hips.', 'Cream']),
+              item('relaxed', 'dark', ['tall', 'full', 'curvy'], ['wide'], 109000,
+                ['블랙 새틴 와이드 팬츠', '흐르듯 떨어지는 새틴 와이드 핏이 하체를 길고 매끄럽게 연출합니다.', '블랙'],
+                ['Black Satin Wide-Leg Trousers', 'Fluid satin in a wide cut makes the lower body look long and smooth.', 'Black']),
+              item('slim', 'cool', ['petite', 'balanced'], [], 89000,
+                ['그레이 슬림 스트레이트 슬랙스', '군더더기 없는 슬림 라인이 다리를 곧고 길어 보이게 합니다.', '그레이'],
+                ['Grey Slim Straight Trousers', 'A clean slim line makes the legs look straight and long.', 'Grey'])
+            ] },
+            { tag: 'SHOES', items: [
+              item(null, 'warm', ['petite', 'tall', 'balanced'], ['heels'], 119000,
+                ['미니멀 스트랩 뮬', '발등이 시원하게 드러나는 로우 힐 뮬로 종아리 라인을 길어 보이게 합니다.', '누드 베이지'],
+                ['Minimal Strapped Mules', 'Low-heeled mules with an open vamp create a sleek, elongated calf line.', 'Nude Beige']),
+              item(null, 'dark', ['tall', 'full', 'curvy'], [], 89000,
+                ['블랙 포인티드 플랫', '뾰족한 앞코가 발끝까지 라인을 이어주어 힐 없이도 다리가 길어 보입니다.', '블랙'],
+                ['Black Pointed Flats', 'A pointed toe extends the line to your toes, lengthening the legs without a heel.', 'Black']),
+              item(null, 'cool', ['petite', 'slim'], ['heels'], 129000,
+                ['실버 슬링백 키튼힐', '낮은 키튼힐과 은은한 실버 컬러가 발목을 가늘고 경쾌하게 보이게 합니다.', '실버'],
+                ['Silver Slingback Kitten Heels', 'A low kitten heel and soft silver make the ankles look slim and light.', 'Silver'])
+            ] }
           ]
         }
       ];
 
+      // ---------- Recommendation engine ----------
+
+      function analyzeBody(heightCm, weightKg) {
+        const bmi = weightKg / Math.pow(heightCm / 100, 2);
+        const height = heightCm < 158 ? 'petite' : heightCm >= 170 ? 'tall' : 'average';
+        const frame = bmi < 18.5 ? 'slim' : bmi < 23 ? 'balanced' : bmi < 27 ? 'curvy' : 'full';
+        // The most distinctive trait drives the fit tag and the body tip
+        const focus = frame !== 'balanced' ? frame : (height !== 'average' ? height : 'balanced');
+        return { height: height, frame: frame, focus: focus, bmi: bmi };
+      }
+
+      function scoreItem(candidate, body, prefs) {
+        let score = 76;
+        const reasons = [];
+        const fitsHeight = candidate.good.indexOf(body.height) !== -1;
+        const fitsFrame = candidate.good.indexOf(body.frame) !== -1;
+        if (fitsHeight || fitsFrame) {
+          score += 6;
+          reasons.push('body');
+        }
+        if (fitsHeight && fitsFrame) score += 4;
+
+        if (!candidate.fit) {
+          score += 4; // fit-neutral items (shoes)
+        } else if (candidate.fit === prefs.fit) {
+          score += 8;
+          reasons.push('fit');
+        } else if (prefs.fit === 'regular' || candidate.fit === 'regular') {
+          score += 3; // adjacent fit
+        }
+
+        if (candidate.tone === prefs.tone) {
+          score += 8;
+          reasons.push('tone');
+        }
+
+        const avoided = candidate.cat.some(function (c) { return prefs.avoid.indexOf(c) !== -1; });
+        if (avoided) score -= 30;
+
+        return { score: score, reasons: reasons, avoided: avoided };
+      }
+
+      // Brute-force every slot combination (max 3^3 = 27) and keep the best one
+      function recommendLook(look, body, prefs) {
+        let best = null;
+        (function walk(slotIndex, picked) {
+          if (slotIndex === look.slots.length) {
+            const evals = picked.map(function (c) { return scoreItem(c, body, prefs); });
+            const total = picked.reduce(function (sum, c) { return sum + c.price; }, 0);
+            const overBudget = prefs.budget > 0 && total > prefs.budget;
+            let score = evals.reduce(function (sum, e) { return sum + e.score; }, 0) / evals.length;
+            if (overBudget) score -= 12;
+            if (!best || score > best.score) {
+              best = { items: picked, evals: evals, total: total, overBudget: overBudget, score: score };
+            }
+            return;
+          }
+          look.slots[slotIndex].items.forEach(function (c) {
+            walk(slotIndex + 1, picked.concat([c]));
+          });
+        })(0, []);
+        best.match = Math.max(55, Math.min(99, Math.round(best.score)));
+        return best;
+      }
+
+      function formatPrice(n) {
+        return '₩' + n.toLocaleString('ko-KR');
+      }
+
+      // ---------- State & DOM ----------
+
+      let currentLang = 'ko';
       let activeIndex = 0;
+      let bestIndex = 0;
+      let body = null;
+      let prefs = null;
+      let recs = [];
       const savedSet = new Set();
 
       const heroImage = document.getElementById('hero-look-image');
@@ -500,9 +985,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const heroTip = document.getElementById('hero-styling-tip');
       const heroFitTag = document.getElementById('hero-fit-tag');
       const heroMatch = document.getElementById('hero-match-badge');
+      const heroColorPalette = document.getElementById('hero-color-palette');
       const garmentGrid = document.getElementById('garment-grid');
+      const garmentSub = document.getElementById('garment-sub');
       const tabs = document.querySelectorAll('.look-tab');
       const cards = document.querySelectorAll('.look-card');
+      const langButtons = document.querySelectorAll('[data-lang-btn]');
       const btnBookmark = document.getElementById('btn-bookmark');
       const bookmarkIcon = document.getElementById('bookmark-icon');
       const btnSave = document.getElementById('btn-save-look');
@@ -510,6 +998,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const btnEditProfile = document.getElementById('btn-edit-profile');
       const toastBanner = document.getElementById('toast-banner');
       const toastMessage = document.getElementById('toast-message');
+      const measurementForm = document.getElementById('user-measurement-form');
+      const inputPhotoFile = document.getElementById('input-photo-file');
+      const inputPhotoPreview = document.getElementById('input-photo-preview');
+      const inputUserName = document.getElementById('input-user-name');
+      const inputHeight = document.getElementById('input-height');
+      const inputWeight = document.getElementById('input-weight');
+      const summaryUserTitle = document.getElementById('summary-user-title');
+      const summaryMeasurementsBadge = document.getElementById('summary-measurements-badge');
+      const summaryBodyNote = document.getElementById('summary-body-note');
+      const preferencesPanel = document.getElementById('style-preferences');
+      const prefBudget = document.getElementById('pref-budget');
+
+      // Measurements take effect only when "분석 적용" is submitted
+      const applied = {
+        height: Number(inputHeight.value) || 168,
+        weight: Number(inputWeight.value) || 54
+      };
+
+      function t(key) {
+        const value = i18n[currentLang][key];
+        return value !== undefined ? value : (i18n.ko[key] || '');
+      }
 
       let toastTimer;
       function showToast(msg) {
@@ -521,29 +1031,99 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }, 2600);
       }
 
+      function readPrefs() {
+        const fitEl = document.querySelector('input[name="pref-fit"]:checked');
+        const toneEl = document.querySelector('input[name="pref-tone"]:checked');
+        return {
+          fit: fitEl ? fitEl.value : 'regular',
+          tone: toneEl ? toneEl.value : 'warm',
+          avoid: Array.prototype.map.call(
+            document.querySelectorAll('input[name="pref-avoid"]:checked'),
+            function (el) { return el.value; }
+          ),
+          budget: Number(prefBudget.value) || 0
+        };
+      }
+
+      function recompute() {
+        body = analyzeBody(applied.height, applied.weight);
+        prefs = readPrefs();
+        recs = looks.map(function (look) { return recommendLook(look, body, prefs); });
+        bestIndex = 0;
+        recs.forEach(function (r, i) {
+          if (r.score > recs[bestIndex].score) bestIndex = i;
+        });
+      }
+
+      function updateSummaryDisplay() {
+        const dict = i18n[currentLang];
+        const name = (inputUserName.value || dict.fallbackName).trim();
+        summaryUserTitle.textContent = dict.formatSummaryTitle(name);
+        summaryMeasurementsBadge.textContent = applied.height + 'cm · ' + applied.weight + 'kg';
+        summaryBodyNote.textContent = dict.formatBodyNote(
+          dict.heightLabels[body.height],
+          dict.frameLabels[body.frame],
+          dict.toneNotes[prefs.tone]
+        );
+      }
+
+      function renderGarmentCard(slotTag, index, candidate, evaluation) {
+        const text = candidate[currentLang];
+        const dict = i18n[currentLang];
+        let footer = '';
+        if (evaluation.avoided) {
+          footer = '<p class="font-label text-label-md text-light-error">' + dict.avoidedNote + '</p>';
+        } else if (evaluation.reasons.length) {
+          footer = '<p class="font-label text-label-md text-light-tertiary">' +
+            evaluation.reasons.map(function (r) { return '✓ ' + dict.reasonLabels[r]; }).join(' · ') +
+            '</p>';
+        }
+        return (
+          '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">' +
+            '<header class="flex items-baseline justify-between gap-gutter-xs">' +
+              '<span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">' + slotTag + ' · 0' + (index + 1) + '</span>' +
+              '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">' + formatPrice(candidate.price) + '</span>' +
+            '</header>' +
+            '<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + text[0] + '</h3>' +
+            '<p class="font-body text-body-md text-light-on-surface-variant text-pretty flex-1" data-design-text-token="body-md">' + text[1] + '</p>' +
+            footer +
+          '</article>'
+        );
+      }
+
       function renderLook(index) {
         activeIndex = index;
         const look = looks[index];
-        heroImage.src = look.image;
-        heroImage.alt = look.alt;
-        heroKicker.textContent = look.kicker;
-        heroTitle.textContent = look.title;
-        heroSummary.textContent = look.summary;
-        heroTip.textContent = look.tip;
-        heroFitTag.textContent = look.fitTag;
-        heroMatch.textContent = look.match;
+        const rec = recs[index];
+        const localized = look[currentLang];
+        const dict = i18n[currentLang];
 
-        garmentGrid.innerHTML = look.items.map(function (item) {
-          return (
-            '<article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">' +
-              '<header class="flex items-baseline justify-between gap-gutter-xs">' +
-                '<span class="font-mono text-mono-md text-light-tertiary tabular-nums" data-design-text-token="mono-md">' + item.tag + '</span>' +
-              '</header>' +
-              '<h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">' + item.name + '</h3>' +
-              '<p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">' + item.desc + '</p>' +
-            '</article>'
-          );
+        heroImage.src = look.image;
+        heroImage.alt = localized.alt;
+        heroKicker.textContent = look.kicker;
+        const colorA = rec.items[look.titleSlots[0]].en[2];
+        const colorB = rec.items[look.titleSlots[1]].en[2];
+        heroTitle.textContent = look.titleWord + ' ' + (colorA === colorB ? 'Tonal ' + colorA : colorA + ' & ' + colorB);
+        heroSummary.textContent = dict.formatSummary(
+          applied.height, applied.weight, dict.frameLabels[body.frame], localized.tail
+        );
+        heroTip.textContent = localized.tip + ' ' + dict.bodyTips[body.focus];
+        heroFitTag.textContent = dict.fitTags[body.focus];
+        heroMatch.textContent = 'MATCH ' + rec.match + '%';
+
+        garmentGrid.innerHTML = rec.items.map(function (candidate, i) {
+          return renderGarmentCard(look.slots[i].tag, i, candidate, rec.evals[i]);
         }).join('');
+        garmentSub.textContent = dict.formatGarmentSub(rec.items.length, formatPrice(rec.total), rec.overBudget);
+        garmentSub.classList.toggle('text-light-error', rec.overBudget);
+        garmentSub.classList.toggle('text-light-on-surface-variant', !rec.overBudget);
+
+        const colors = [];
+        rec.items.forEach(function (c) {
+          const color = c[currentLang][2];
+          if (colors.indexOf(color) === -1) colors.push(color);
+        });
+        heroColorPalette.textContent = dict.recommendedColorsPrefix + colors.join(' · ');
 
         tabs.forEach(function (tab, i) {
           const isSelected = i === index;
@@ -559,6 +1139,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         cards.forEach(function (card, i) {
           const heading = card.querySelector('h3');
+          const cardRec = recs[i];
+          card.querySelector('.look-card-score').textContent = cardRec.match + '%';
+          card.querySelector('.look-card-best').classList.toggle('hidden', i !== bestIndex);
+          card.querySelector('.look-card-desc').textContent =
+            cardRec.items[0][currentLang][0] + ' & ' + cardRec.items[1][currentLang][0];
+
           if (i === index) {
             card.classList.add('border-light-primary');
             card.classList.remove('border-light-outline-variant');
@@ -579,6 +1165,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const isSaved = savedSet.has(index);
         bookmarkIcon.style.fontVariationSettings = isSaved ? "'FILL' 1" : "'FILL' 0";
       }
+
+      function setLanguage(lang, options) {
+        const nextLang = lang === 'en' ? 'en' : 'ko';
+        const prevLang = currentLang;
+        currentLang = nextLang;
+
+        try {
+          localStorage.setItem('vera-lang', nextLang);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+
+        document.documentElement.lang = nextLang;
+        document.title = t('pageTitle');
+
+        // Swap the untouched default demo name across languages while preserving custom input
+        const currentName = inputUserName.value.trim();
+        if (currentName === i18n[prevLang].defaultName || currentName === '') {
+          inputUserName.value = i18n[nextLang].defaultName;
+        }
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          el.textContent = t(el.getAttribute('data-i18n'));
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+          el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+        });
+        document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
+          el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+          el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
+        });
+
+        langButtons.forEach(function (btn) {
+          const isCurrent = btn.getAttribute('data-lang-btn') === nextLang;
+          btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          if (isCurrent) {
+            btn.classList.add('bg-light-primary', 'text-light-on-primary');
+            btn.classList.remove('text-light-on-surface-variant', 'hover:text-light-on-surface');
+          } else {
+            btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+            btn.classList.add('text-light-on-surface-variant', 'hover:text-light-on-surface');
+          }
+        });
+
+        updateSummaryDisplay();
+        renderLook(activeIndex);
+
+        if (!options || !options.silent) {
+          showToast(t('toastLangChanged'));
+        }
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetLang = btn.getAttribute('data-lang-btn');
+          if (targetLang !== currentLang) {
+            setLanguage(targetLang);
+          }
+        });
+      });
 
       tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
@@ -601,10 +1249,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function toggleSave() {
         if (savedSet.has(activeIndex)) {
           savedSet.delete(activeIndex);
-          showToast('코디 저장이 해제되었습니다.');
+          showToast(t('toastUnsaved'));
         } else {
           savedSet.add(activeIndex);
-          showToast('내 옷장에 코디가 저장되었습니다.');
+          showToast(t('toastSaved'));
         }
         bookmarkIcon.style.fontVariationSettings = savedSet.has(activeIndex) ? "'FILL' 1" : "'FILL' 0";
       }
@@ -615,23 +1263,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           savedSet.add(activeIndex);
         }
         bookmarkIcon.style.fontVariationSettings = "'FILL' 1";
-        showToast('내 옷장에 코디가 저장되었습니다.');
+        showToast(t('toastSaved'));
       });
 
       btnRegenerate.addEventListener('click', function () {
         const nextIndex = (activeIndex + 1) % looks.length;
         renderLook(nextIndex);
-        showToast('새로운 추천 코디로 전환했습니다.');
+        showToast(t('toastNextLook'));
       });
-
-      const measurementForm = document.getElementById('user-measurement-form');
-      const inputPhotoFile = document.getElementById('input-photo-file');
-      const inputPhotoPreview = document.getElementById('input-photo-preview');
-      const inputUserName = document.getElementById('input-user-name');
-      const inputHeight = document.getElementById('input-height');
-      const inputWeight = document.getElementById('input-weight');
-      const summaryUserTitle = document.getElementById('summary-user-title');
-      const summaryMeasurementsBadge = document.getElementById('summary-measurements-badge');
 
       inputPhotoFile.addEventListener('change', function (e) {
         const file = e.target.files && e.target.files[0];
@@ -639,25 +1278,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const reader = new FileReader();
         reader.onload = function (ev) {
           inputPhotoPreview.src = ev.target.result;
-          showToast('참고 사진이 업데이트되었습니다.');
+          showToast(t('toastPhotoUpdated'));
         };
         reader.readAsDataURL(file);
       });
 
+      // Native min/max validation blocks submit for out-of-range values
       measurementForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        const name = (inputUserName.value || '고객').trim();
-        const height = inputHeight.value || '168';
-        const weight = inputWeight.value || '54';
-        summaryUserTitle.textContent = name + '님의 체형 분석';
-        summaryMeasurementsBadge.textContent = height + 'cm · ' + weight + 'kg';
-        showToast(name + '님(' + height + 'cm · ' + weight + 'kg) 기준으로 추천을 업데이트했습니다.');
+        const dict = i18n[currentLang];
+        const name = (inputUserName.value || dict.fallbackName).trim();
+        applied.height = Number(inputHeight.value) || applied.height;
+        applied.weight = Number(inputWeight.value) || applied.weight;
+        recompute();
+        updateSummaryDisplay();
+        renderLook(bestIndex);
+        showToast(dict.formatProfileUpdated(name, applied.height, applied.weight, bestIndex + 1));
+      });
+
+      // Preferences re-rank live
+      preferencesPanel.addEventListener('change', function () {
+        recompute();
+        updateSummaryDisplay();
+        renderLook(activeIndex);
+        showToast(t('toastPrefsUpdated'));
       });
 
       btnEditProfile.addEventListener('click', function () {
         inputUserName.focus();
         inputUserName.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+
+      // Initialize language from ?lang= query param or saved preference (default: ko)
+      let initialLang = 'ko';
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const queryLang = urlParams.get('lang');
+        const storedLang = localStorage.getItem('vera-lang');
+        if (queryLang === 'en' || queryLang === 'ko') {
+          initialLang = queryLang;
+        } else if (storedLang === 'en' || storedLang === 'ko') {
+          initialLang = storedLang;
+        }
+      } catch (err) {
+        // Fallback to default 'ko'
+      }
+      recompute();
+      setLanguage(initialLang, { silent: true });
     })();
   </script>
 </body>
