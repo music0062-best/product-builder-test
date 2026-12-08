@@ -9,8 +9,73 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VÉRA — AI 스타일 추천 결과</title>
+  <title>VÉRA — AI 퍼스널 스타일리스트 | 체형·취향 맞춤 코디 추천</title>
+  <meta name="description" content="키·몸무게로 체형을 분석하고 선호 핏·컬러 톤·예산에 맞춰 오피스, 주말, 데이트 코디를 추천하는 AI 퍼스널 스타일리스트 VÉRA. 아이템 구성과 착용 팁까지 한눈에 확인하세요.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FFF8F6">
+  <!-- Search console ownership: paste the codes issued by each console, then uncomment.
+       (Google Search Console can also verify through the GTM container already on this page.)
+  <meta name="google-site-verification" content="GOOGLE_VERIFICATION_CODE">
+  <meta name="naver-site-verification" content="NAVER_VERIFICATION_CODE">
+  -->
+
+  <!-- Canonical & language alternates -->
+  <link rel="canonical" href="https://music0062-best.github.io/product-builder-test/">
+  <link rel="alternate" hreflang="ko" href="https://music0062-best.github.io/product-builder-test/">
+  <link rel="alternate" hreflang="en" href="https://music0062-best.github.io/product-builder-test/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://music0062-best.github.io/product-builder-test/">
+
+  <!-- Open Graph (Naver, KakaoTalk, Facebook) & Twitter card -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VÉRA">
+  <meta property="og:title" content="VÉRA — AI 퍼스널 스타일리스트 | 체형·취향 맞춤 코디 추천">
+  <meta property="og:description" content="키·몸무게와 선호 핏·컬러 톤·예산으로 나에게 맞는 오피스·주말·데이트 코디를 추천받아 보세요.">
+  <meta property="og:url" content="https://music0062-best.github.io/product-builder-test/">
+  <meta property="og:image" content="https://music0062-best.github.io/product-builder-test/images/look-01-modern-office.jpg">
+  <meta property="og:image:width" content="896">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:image:alt" content="VÉRA AI 추천 코디 룩북 — 모던 오피스">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VÉRA — AI 퍼스널 스타일리스트">
+  <meta name="twitter:description" content="체형·취향 맞춤 코디를 AI가 추천합니다.">
+  <meta name="twitter:image" content="https://music0062-best.github.io/product-builder-test/images/look-01-modern-office.jpg">
+
+  <!-- Structured data (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://music0062-best.github.io/product-builder-test/#website",
+        "url": "https://music0062-best.github.io/product-builder-test/",
+        "name": "VÉRA",
+        "alternateName": "VÉRA AI 퍼스널 스타일리스트",
+        "inLanguage": ["ko", "en"]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://music0062-best.github.io/product-builder-test/#app",
+        "name": "VÉRA — AI 퍼스널 스타일리스트",
+        "url": "https://music0062-best.github.io/product-builder-test/",
+        "description": "키·몸무게로 체형을 분석하고 선호 핏·컬러 톤·예산에 맞춰 상황별 코디를 추천하는 AI 퍼스널 스타일리스트.",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["ko", "en"],
+        "isAccessibleForFree": true,
+        "image": "https://music0062-best.github.io/product-builder-test/images/look-01-modern-office.jpg",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "isPartOf": { "@id": "https://music0062-best.github.io/product-builder-test/#website" }
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8171672622704920"
        crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -233,7 +298,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <form id="user-measurement-form" class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
             <!-- Photo Upload Preview -->
             <div class="sm:col-span-3 flex items-center gap-gutter-md">
-              <img id="input-photo-preview" src="images/user-reference.jpg" data-i18n-alt="photoPreviewAlt" alt="업로드한 사용자 참고 사진" class="w-16 h-20 object-cover rounded border border-light-outline-variant shrink-0 bg-light-surface-container-lowest">
+              <img id="input-photo-preview" src="images/user-reference.jpg" width="64" height="80" decoding="async" data-i18n-alt="photoPreviewAlt" alt="업로드한 사용자 참고 사진" class="w-16 h-20 object-cover rounded border border-light-outline-variant shrink-0 bg-light-surface-container-lowest">
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md" data-i18n="photoLabel">전신·상반신 사진</span>
                 <label for="input-photo-file" class="inline-flex items-center gap-gutter-xs cursor-pointer bg-light-surface-container-lowest border border-light-outline-variant rounded px-gutter-sm py-1.5 font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
@@ -357,7 +422,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Left: Editorial Lookbook Photo (5 columns) -->
         <div class="lg:col-span-5 flex flex-col gap-gutter-md">
           <div class="relative bg-light-surface-container rounded-md overflow-hidden border border-light-outline-variant">
-            <img id="hero-look-image" src="images/look-01-modern-office.jpg" alt="모던 오피스 AI 추천 코디 룩북" class="w-full aspect-[3/4] object-cover">
+            <img id="hero-look-image" src="images/look-01-modern-office.jpg" width="896" height="1200" fetchpriority="high" alt="모던 오피스 AI 추천 코디 룩북" class="w-full aspect-[3/4] object-cover">
             <div class="p-gutter-md bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
               <div class="flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-[18px] text-light-tertiary" aria-hidden="true">straighten</span>
@@ -472,7 +537,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
           <!-- COMPONENT: card-interactive-2 -->
           <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-look-card="0" class="look-card h-full group bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer">
-            <img src="images/look-01-modern-office.jpg" data-i18n-alt="card0Alt" alt="Look 01 모던 오피스" class="w-16 h-20 object-cover rounded shrink-0">
+            <img src="images/look-01-modern-office.jpg" width="64" height="80" loading="lazy" decoding="async" data-i18n-alt="card0Alt" alt="Look 01 모던 오피스" class="w-16 h-20 object-cover rounded shrink-0">
             <div class="flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center justify-between gap-gutter-sm">
                 <h3 class="font-title text-title-md text-light-primary" data-design-text-token="title-md" data-i18n="card0Title">Look 01 · 모던 오피스</h3>
@@ -486,7 +551,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- COMPONENT: card-interactive-2 -->
           <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-look-card="1" class="look-card h-full group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer">
-            <img src="images/look-02-weekend-minimal.jpg" data-i18n-alt="card1Alt" alt="Look 02 위켄드 미니멀" class="w-16 h-20 object-cover rounded shrink-0">
+            <img src="images/look-02-weekend-minimal.jpg" width="64" height="80" loading="lazy" decoding="async" data-i18n-alt="card1Alt" alt="Look 02 위켄드 미니멀" class="w-16 h-20 object-cover rounded shrink-0">
             <div class="flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center justify-between gap-gutter-sm">
                 <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md" data-i18n="card1Title">Look 02 · 위켄드 미니멀</h3>
@@ -500,7 +565,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- COMPONENT: card-interactive-2 -->
           <div role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" data-look-card="2" class="look-card h-full group bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary cursor-pointer">
-            <img src="images/look-03-evening-date.jpg" data-i18n-alt="card2Alt" alt="Look 03 이브닝 데이트" class="w-16 h-20 object-cover rounded shrink-0">
+            <img src="images/look-03-evening-date.jpg" width="64" height="80" loading="lazy" decoding="async" data-i18n-alt="card2Alt" alt="Look 03 이브닝 데이트" class="w-16 h-20 object-cover rounded shrink-0">
             <div class="flex flex-col gap-gutter-xs flex-1">
               <header class="flex items-center justify-between gap-gutter-sm">
                 <h3 class="font-title text-title-md text-light-on-surface group-hover:text-light-primary" data-design-text-token="title-md" data-i18n="card2Title">Look 03 · 이브닝 데이트</h3>
@@ -526,7 +591,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     (function () {
       const i18n = {
         ko: {
-          pageTitle: 'VÉRA — AI 스타일 추천 결과',
+          pageTitle: 'VÉRA — AI 퍼스널 스타일리스트 | 체형·취향 맞춤 코디 추천',
+          metaDescription: '키·몸무게로 체형을 분석하고 선호 핏·컬러 톤·예산에 맞춰 오피스, 주말, 데이트 코디를 추천하는 AI 퍼스널 스타일리스트 VÉRA. 아이템 구성과 착용 팁까지 한눈에 확인하세요.',
           langSwitcherAria: '언어 선택',
           brandSubtitle: 'AI 퍼스널 스타일리스트',
           btnEditProfile: '조건 수정',
@@ -629,7 +695,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
         },
         en: {
-          pageTitle: 'VÉRA — AI Style Recommendations',
+          pageTitle: 'VÉRA — AI Personal Stylist | Outfits for Your Body & Style',
+          metaDescription: 'VÉRA is an AI personal stylist that analyzes your body type from height and weight and recommends office, weekend and date outfits tailored to your fit, color tone and budget.',
           langSwitcherAria: 'Language selector',
           brandSubtitle: 'AI Personal Stylist',
           btnEditProfile: 'Edit Profile',
@@ -1179,6 +1246,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         document.documentElement.lang = nextLang;
         document.title = t('pageTitle');
+        // Keep SEO metadata consistent with the rendered language (?lang=en is a separate hreflang version)
+        const metaDescription = document.querySelector('meta[name="description"]');
+        if (metaDescription) metaDescription.setAttribute('content', t('metaDescription'));
+        const canonical = document.querySelector('link[rel="canonical"]');
+        if (canonical) {
+          const canonicalUrl = new URL(canonical.href);
+          if (nextLang === 'en') {
+            canonicalUrl.searchParams.set('lang', 'en');
+          } else {
+            canonicalUrl.searchParams.delete('lang');
+          }
+          canonical.href = canonicalUrl.toString();
+        }
 
         // Swap the untouched default demo name across languages while preserving custom input
         const currentName = inputUserName.value.trim();
