@@ -4,6 +4,7 @@ import com.vera.styling.domain.AvoidCategory;
 import com.vera.styling.domain.BodyTrait;
 import com.vera.styling.domain.CandidateItem;
 import com.vera.styling.domain.Fit;
+import com.vera.styling.domain.Gender;
 import com.vera.styling.domain.Localized;
 import com.vera.styling.domain.LookSlot;
 import com.vera.styling.domain.LookTemplate;
@@ -26,7 +27,7 @@ import static com.vera.styling.domain.BodyTrait.SLIM;
 import static com.vera.styling.domain.BodyTrait.TALL;
 
 /**
- * Curated looks and their candidate garments. Within a slot, the first candidate wins ties.
+ * Curated looks and their candidate garments, one catalog per {@link Gender}. Within a slot, the first candidate wins ties.
  * Prices are demo values in KRW.
  */
 @Component
@@ -176,8 +177,157 @@ public class LookCatalog {
             )
     );
 
+    private static final List<LookTemplate> MEN_LOOKS = List.of(
+            new LookTemplate(
+                    0,
+                    "LOOK 01 · MODERN OFFICE",
+                    "Tailored",
+                    List.of(0, 2),
+                    "/images/men/look-01-modern-office.svg",
+                    new Localized("모던 오피스", "Modern Office"),
+                    new Localized("남성 모던 오피스 AI 추천 코디 일러스트", "Men's Modern Office AI recommended outfit illustration"),
+                    new Localized(
+                            "구조감 있는 재킷과 정돈된 슬랙스를 매치해 신뢰감 있고 깔끔한 오피스 룩을 완성했습니다.",
+                            "a structured jacket paired with clean trousers creates a sharp, trustworthy office look."),
+                    new Localized(
+                            "셔츠는 하의 안으로 깔끔하게 넣고 벨트와 슈즈 컬러를 맞추면 상·하체가 자연스럽게 이어집니다. 슬랙스 밑단은 구두 등에 살짝 닿는 하프 브레이크 기장을 추천합니다.",
+                            "Tuck the shirt in neatly and match your belt to your shoes so the upper and lower body connect. A half-break hem that just touches the shoe keeps the line clean."),
+                    List.of(
+                            new LookSlot("OUTER", List.of(
+                                    item(Fit.RELAXED, Tone.WARM, Set.of(TALL, BALANCED), Set.of(), 199000,
+                                            "세미 오버핏 울 블레이저", "어깨선이 살짝 내려온 여유 있는 실루엣이 상체를 자연스럽고 넓어 보이게 합니다.", "카멜",
+                                            "Semi-Oversized Wool Blazer", "A slightly dropped shoulder and easy cut make the upper body look naturally broad.", "Camel"),
+                                    item(Fit.SLIM, Tone.DARK, Set.of(PETITE, SLIM), Set.of(), 169000,
+                                            "숏 기장 싱글 재킷", "엉덩이 위에서 끝나는 짧은 기장이 상체를 컴팩트하게 정리해 다리를 길어 보이게 합니다.", "차콜",
+                                            "Short Single-Breasted Jacket", "A length that ends above the seat keeps the torso compact and lengthens the legs.", "Charcoal"),
+                                    item(Fit.REGULAR, Tone.COOL, Set.of(TALL, CURVY, FULL), Set.of(), 229000,
+                                            "투버튼 네이비 수트 재킷", "깊은 V존과 각 잡힌 어깨가 세로 라인을 만들어 넓은 상체를 슬림하게 정돈합니다.", "네이비",
+                                            "Two-Button Navy Suit Jacket", "A deep V-zone and structured shoulders build a vertical line that slims a broad upper body.", "Navy"))),
+                            new LookSlot("TOP", List.of(
+                                    item(Fit.REGULAR, Tone.SOFT, Set.of(BALANCED, SLIM), Set.of(), 59000,
+                                            "화이트 옥스퍼드 셔츠", "형태가 잘 잡히는 옥스퍼드 원단이 셔츠 한 장만으로도 단정한 인상을 줍니다.", "화이트",
+                                            "White Oxford Shirt", "Sturdy oxford cloth holds its shape for a crisp look even on its own.", "White"),
+                                    item(Fit.SLIM, Tone.DARK, Set.of(PETITE, TALL, SLIM), Set.of(KNIT), 79000,
+                                            "블랙 메리노 터틀넥", "목을 감싸는 얇은 메리노 터틀넥이 재킷 안에서 세련된 레이어링을 만듭니다.", "블랙",
+                                            "Black Merino Turtleneck", "A fine merino turtleneck layers sleekly under a jacket.", "Black"),
+                                    item(Fit.REGULAR, Tone.COOL, Set.of(CURVY, FULL), Set.of(), 55000,
+                                            "라이트 블루 스트라이프 셔츠", "가는 세로 스트라이프가 시선을 위아래로 이끌어 상체를 한결 슬림해 보이게 합니다.", "라이트 블루",
+                                            "Light Blue Striped Shirt", "Fine vertical stripes draw the eye up and down for a leaner torso.", "Light Blue"))),
+                            new LookSlot("BOTTOM", List.of(
+                                    item(Fit.REGULAR, Tone.DARK, Set.of(PETITE, BALANCED, SLIM), Set.of(), 89000,
+                                            "테이퍼드 울 슬랙스", "허벅지는 여유 있고 발목으로 갈수록 좁아지는 라인이 다리를 길고 깔끔하게 보여줍니다.", "차콜",
+                                            "Tapered Wool Trousers", "Room through the thigh narrowing to the ankle makes the legs look long and tidy.", "Charcoal"),
+                                    item(Fit.RELAXED, Tone.WARM, Set.of(TALL, CURVY, FULL), Set.of(WIDE), 99000,
+                                            "원턱 와이드 슬랙스", "허리의 원턱 주름이 허벅지에 여유를 주어 탄탄한 하체도 편안하고 매끈하게 커버합니다.", "토프",
+                                            "Single-Pleat Wide Trousers", "A single front pleat adds room through the thigh to skim a solid lower body.", "Taupe"),
+                                    item(Fit.SLIM, Tone.COOL, Set.of(SLIM, TALL), Set.of(), 79000,
+                                            "그레이 슬림 스트레이트 슬랙스", "군더더기 없는 슬림 라인이 다리를 곧고 길어 보이게 합니다.", "그레이",
+                                            "Grey Slim Straight Trousers", "A clean slim line makes the legs look straight and long.", "Grey")))
+                    )
+            ),
+            new LookTemplate(
+                    1,
+                    "LOOK 02 · WEEKEND MINIMAL",
+                    "Relaxed",
+                    List.of(0, 1),
+                    "/images/men/look-02-weekend-minimal.svg",
+                    new Localized("위켄드 미니멀", "Weekend Minimal"),
+                    new Localized("남성 위켄드 미니멀 AI 추천 코디 일러스트", "Men's Weekend Minimal AI recommended outfit illustration"),
+                    new Localized(
+                            "편안한 소재와 내추럴한 컬러로 힘을 뺀 듯 단정한 주말 무드를 연출했습니다.",
+                            "easy fabrics and natural tones deliver a relaxed yet put-together weekend mood."),
+                    new Localized(
+                            "오버셔츠는 단추를 풀어 걸치고 소매를 두 번 접어 올리면 편안하면서도 무심한 멋이 살아납니다. 바지 밑단은 한 번 롤업해 발목을 살짝 드러내 보세요.",
+                            "Wear the overshirt open and roll the sleeves twice for an effortless feel. A single cuff at the hem that shows a little ankle keeps it light."),
+                    List.of(
+                            new LookSlot("TOP", List.of(
+                                    item(Fit.RELAXED, Tone.WARM, Set.of(SLIM, TALL, BALANCED), Set.of(), 69000,
+                                            "샌드 코튼 오버셔츠", "도톰한 코튼 오버셔츠는 티셔츠 위에 아우터처럼 걸치기 좋고 어깨를 넓어 보이게 합니다.", "샌드 베이지",
+                                            "Sand Cotton Overshirt", "A substantial cotton overshirt layers like a light jacket and broadens the shoulders.", "Sand Beige"),
+                                    item(Fit.SLIM, Tone.SOFT, Set.of(PETITE, SLIM), Set.of(KNIT), 65000,
+                                            "크림 니트 폴로", "짧은 기장과 몸에 맞는 핏이 상체를 컴팩트하게 정리해 다리가 길어 보입니다.", "크림",
+                                            "Cream Knit Polo", "A short length and close fit keep the torso compact so the legs look longer.", "Cream"),
+                                    item(Fit.RELAXED, Tone.COOL, Set.of(FULL, CURVY, TALL), Set.of(), 45000,
+                                            "네이비 헤비웨이트 티셔츠", "두께감 있는 원단이 몸에 달라붙지 않아 상체 라인을 매끈하게 정리합니다.", "네이비",
+                                            "Navy Heavyweight Tee", "A heavier fabric that doesn't cling smooths the upper-body line.", "Navy"))),
+                            new LookSlot("BOTTOM", List.of(
+                                    item(Fit.REGULAR, Tone.SOFT, Set.of(BALANCED, PETITE, TALL), Set.of(DENIM), 89000,
+                                            "라이트 워시 스트레이트 데님", "허벅지부터 밑단까지 일자로 떨어지는 핏이 다리 라인을 곧게 보정합니다.", "라이트 블루",
+                                            "Light-Wash Straight Denim", "A straight fall from thigh to hem keeps the leg line clean and straight.", "Light Blue"),
+                                    item(Fit.RELAXED, Tone.DARK, Set.of(CURVY, FULL, TALL), Set.of(WIDE), 69000,
+                                            "차콜 와이드 치노", "허리부터 여유 있게 떨어지는 와이드 핏이 탄탄한 하체를 자연스럽게 커버합니다.", "차콜",
+                                            "Charcoal Wide Chinos", "A roomy wide leg from the waist naturally skims a solid lower body.", "Charcoal"),
+                                    item(Fit.SLIM, Tone.WARM, Set.of(SLIM, PETITE), Set.of(), 59000,
+                                            "카키 슬림 치노", "깔끔한 슬림 라인과 발목 기장이 가볍고 경쾌한 주말 룩을 만듭니다.", "카키",
+                                            "Khaki Slim Chinos", "A clean slim line and ankle length make for a light, easy weekend look.", "Khaki"))),
+                            new LookSlot("SHOES", List.of(
+                                    item(null, Tone.WARM, Set.of(BALANCED, TALL, CURVY), Set.of(), 139000,
+                                            "브라운 스웨이드 로퍼", "부드러운 브라운 스웨이드가 캐주얼한 룩에 단정한 무게감을 더합니다.", "브라운",
+                                            "Brown Suede Loafers", "Soft brown suede adds a neat, grounded finish to a casual look.", "Brown"),
+                                    item(null, Tone.SOFT, Set.of(PETITE, SLIM, FULL), Set.of(), 99000,
+                                            "화이트 레더 스니커즈", "깨끗한 화이트 컬러가 룩 전체를 가볍게 만들어 캐주얼한 무드를 완성합니다.", "화이트",
+                                            "White Leather Sneakers", "Clean white keeps the whole look light and completes a casual mood.", "White"),
+                                    item(null, Tone.COOL, Set.of(TALL, FULL), Set.of(), 59000,
+                                            "그레이 캔버스 스니커즈", "낮은 캔버스 스니커즈가 편안하면서도 군더더기 없는 실루엣을 만듭니다.", "라이트 그레이",
+                                            "Grey Canvas Sneakers", "Low-profile canvas sneakers stay comfortable and keep the silhouette clean.", "Light Grey")))
+                    )
+            ),
+            new LookTemplate(
+                    2,
+                    "LOOK 03 · EVENING DATE",
+                    "Evening",
+                    List.of(0, 1),
+                    "/images/men/look-03-evening-date.svg",
+                    new Localized("이브닝 데이트", "Evening Date"),
+                    new Localized("남성 이브닝 데이트 AI 추천 코디 일러스트", "Men's Evening Date AI recommended outfit illustration"),
+                    new Localized(
+                            "부드러운 소재와 차분한 컬러로 저녁 약속에 어울리는 세련된 분위기를 강조했습니다.",
+                            "soft fabrics and quiet colors bring out a refined mood made for evening plans."),
+                    new Localized(
+                            "가죽 스트랩 시계 하나만 더해 포인트를 주세요. 상·하의 컬러 대비를 줄이면 한층 차분하고 세련된 무드가 됩니다.",
+                            "Add a single leather-strap watch as your accent. Keeping contrast between top and bottom low makes the mood calmer and more refined."),
+                    List.of(
+                            new LookSlot("TOP", List.of(
+                                    item(Fit.RELAXED, Tone.WARM, Set.of(SLIM, BALANCED, CURVY), Set.of(), 89000,
+                                            "에스프레소 오픈칼라 셔츠", "부드럽게 떨어지는 소재와 오픈 칼라가 여유 있으면서도 분위기 있는 상체를 만듭니다.", "에스프레소",
+                                            "Espresso Camp-Collar Shirt", "A fluid fabric and open collar give the upper body an easy, moody presence.", "Espresso"),
+                                    item(Fit.SLIM, Tone.DARK, Set.of(PETITE, TALL, BALANCED), Set.of(KNIT), 89000,
+                                            "블랙 니트 폴로", "몸에 맞는 니트 폴로가 상체 라인을 깔끔하게 드러내 단정한 저녁 룩을 완성합니다.", "블랙",
+                                            "Black Knit Polo", "A close-fitting knit polo shows a clean upper-body line for a polished evening look.", "Black"),
+                                    item(Fit.REGULAR, Tone.COOL, Set.of(CURVY, FULL), Set.of(), 79000,
+                                            "네이비 밴드칼라 셔츠", "칼라 없는 밴드 넥이 목선을 길어 보이게 하고 상체를 가볍게 정리합니다.", "네이비",
+                                            "Navy Band-Collar Shirt", "A collarless band neck lengthens the neckline and lightens the upper body.", "Navy"))),
+                            new LookSlot("BOTTOM", List.of(
+                                    item(Fit.REGULAR, Tone.SOFT, Set.of(SLIM, BALANCED, TALL), Set.of(), 99000,
+                                            "크림 울 스트레이트 팬츠", "밝은 크림 컬러의 스트레이트 팬츠가 하체에 볼륨을 더하고 세련된 대비를 만듭니다.", "크림",
+                                            "Cream Wool Straight Trousers", "Light cream straight trousers add lower-body presence and a refined contrast.", "Cream"),
+                                    item(Fit.RELAXED, Tone.DARK, Set.of(TALL, FULL, CURVY), Set.of(WIDE), 109000,
+                                            "블랙 원턱 와이드 팬츠", "흐르듯 떨어지는 와이드 핏이 하체를 길고 매끈하게 연출합니다.", "블랙",
+                                            "Black Pleated Wide Trousers", "A fluid wide leg makes the lower body look long and smooth.", "Black"),
+                                    item(Fit.SLIM, Tone.COOL, Set.of(PETITE, BALANCED), Set.of(), 89000,
+                                            "그레이 슬림 크롭 슬랙스", "복숭아뼈 위로 떨어지는 크롭 기장이 발목을 드러내 다리를 길어 보이게 합니다.", "그레이",
+                                            "Grey Slim Cropped Trousers", "A cropped length that ends above the ankle bone shows the ankle and lengthens the legs.", "Grey"))),
+                            new LookSlot("SHOES", List.of(
+                                    item(null, Tone.WARM, Set.of(PETITE, TALL, BALANCED), Set.of(), 159000,
+                                            "다크 브라운 첼시 부츠", "굽이 살짝 있는 첼시 부츠가 자연스럽게 키를 보완하고 발목 라인을 깔끔하게 정리합니다.", "다크 브라운",
+                                            "Dark Brown Chelsea Boots", "A slight heel adds subtle height and keeps the ankle line clean.", "Dark Brown"),
+                                    item(null, Tone.DARK, Set.of(TALL, FULL, CURVY), Set.of(), 149000,
+                                            "블랙 더비 슈즈", "둥근 앞코와 탄탄한 갑피가 하체에 무게감을 주어 안정적인 비율을 만듭니다.", "블랙",
+                                            "Black Derby Shoes", "A rounded toe and sturdy upper ground the lower body for steady proportions.", "Black"),
+                                    item(null, Tone.COOL, Set.of(PETITE, SLIM), Set.of(), 129000,
+                                            "그레이 스웨이드 로퍼", "가벼운 그레이 스웨이드가 발끝까지 톤을 이어 다리 라인을 길어 보이게 합니다.", "그레이",
+                                            "Grey Suede Loafers", "Light grey suede carries the tone to your toes and lengthens the leg line.", "Grey")))
+                    )
+            )
+    );
+
+    /** Women's looks, kept for callers that predate gender support. */
     public List<LookTemplate> looks() {
         return LOOKS;
+    }
+
+    public List<LookTemplate> looks(Gender gender) {
+        return gender == Gender.MEN ? MEN_LOOKS : LOOKS;
     }
 
     private static CandidateItem item(Fit fit, Tone tone, Set<BodyTrait> flatters, Set<AvoidCategory> categories, int price,

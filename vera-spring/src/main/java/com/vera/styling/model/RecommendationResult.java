@@ -7,6 +7,7 @@ import java.util.List;
  */
 public record RecommendationResult(
         String lang,
+        String gender,
         UserProfile profile,
         BodyAnalysis body,
         PreferenceView preferences,

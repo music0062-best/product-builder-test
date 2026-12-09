@@ -52,7 +52,7 @@ public class SeoService {
         String title = messages.getMessage("page.title", null, lang.locale());
         String description = messages.getMessage("seo.description", null, lang.locale());
         String ogImage = baseUrl + OG_IMAGE_PATH;
-        return new SeoMetadata(
+        return new SeoMetadata( 
                 title,
                 description,
                 urlFor(lang),
