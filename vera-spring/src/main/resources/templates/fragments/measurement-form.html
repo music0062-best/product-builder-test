@@ -3,6 +3,18 @@
 <body>
   <!-- User Info & Body Measurements Input + Style Preferences + Occasion Filter Bar -->
   <section th:fragment="measurementForm" th:aria-label="#{section.input.aria}" class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Gender: switches the whole catalog, so it reloads the page (kept outside the live-preference panel) -->
+    <fieldset id="gender-switcher" class="flex flex-wrap items-center gap-gutter-sm min-w-0">
+      <legend class="sr-only" th:text="#{gender.label}">코디 대상</legend>
+      <span class="font-label text-label-md text-light-on-surface-variant" aria-hidden="true" th:text="#{gender.label}">코디 대상</span>
+      <div class="flex flex-wrap gap-gutter-xs">
+        <label th:each="code : ${genders}">
+          <input type="radio" name="gender" th:value="${code}" th:checked="${gender == code}" class="sr-only">
+          <span class="pref-chip font-label" th:text="${#messages.msg('gender.' + code)}">여성</span>
+        </label>
+      </div>
+    </fieldset>
+
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
       <!-- Photo Upload + Name/Height/Weight Inputs -->
       <form id="user-measurement-form" class="flex-1 grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-end">
@@ -80,7 +92,7 @@
         <fieldset class="xl:col-span-4 min-w-0">
           <legend class="font-label text-label-md text-light-on-surface-variant mb-gutter-sm" th:text="#{pref.avoid.label}">피하고 싶은 아이템</legend>
           <div class="flex flex-wrap gap-gutter-xs">
-            <label th:each="code : ${ {'skirt', 'wide', 'heels', 'knit', 'denim'} }">
+            <label th:each="code : ${avoidOptions}">
               <input type="checkbox" name="pref-avoid" th:value="${code}" th:checked="${#lists.contains(prefs.avoid(), code)}" class="sr-only">
               <span class="pref-chip font-label" th:text="${#messages.msg('avoid.' + code)}">스커트</span>
             </label>

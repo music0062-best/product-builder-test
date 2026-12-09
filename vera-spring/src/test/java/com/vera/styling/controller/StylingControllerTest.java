@@ -120,6 +120,49 @@ class StylingControllerTest {
     }
 
     @Test
+    void apiRecommendationsServesMenCatalogForGenderParam() throws Exception {
+        mockMvc.perform(get("/api/recommendations").param("gender", "men"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.gender").value("men"))
+                .andExpect(jsonPath("$.profile.name").value("이준호"))
+                .andExpect(jsonPath("$.profile.heightCm").value(176))
+                .andExpect(jsonPath("$.profile.weightKg").value(70))
+                .andExpect(jsonPath("$.looks", hasSize(3)))
+                .andExpect(jsonPath("$.looks[0].image").value("/images/men/look-01-modern-office.svg"))
+                .andExpect(jsonPath("$.looks[*].items[*].name", everyItem(not(containsString("스커트")))));
+
+        // 172cm / 75kg: average height for men; BMI 25.4 is the curvy class, labelled "탄탄형" for men
+        mockMvc.perform(get("/api/recommendations").param("gender", "men")
+                        .param("height", "172").param("weight", "75")
+                        .param("avoid", "skirt", "heels", "wide"))
+                .andExpect(jsonPath("$.body.heightClass").value("average"))
+                .andExpect(jsonPath("$.body.frameClass").value("curvy"))
+                .andExpect(jsonPath("$.profile.bodyAnalysisSummary").value("평균 키 · 탄탄형 실루엣 · 웜 뉴트럴 톤"))
+                .andExpect(jsonPath("$.preferences.avoid", hasSize(1)))
+                .andExpect(jsonPath("$.preferences.avoid[0]").value("wide"));
+    }
+
+    @Test
+    void unknownGenderFallsBackToWomen() throws Exception {
+        mockMvc.perform(get("/api/recommendations").param("gender", "other"))
+                .andExpect(jsonPath("$.gender").value("women"))
+                .andExpect(jsonPath("$.profile.heightCm").value(168));
+    }
+
+    @Test
+    void indexRendersGenderToggleAndMenAvoidOptions() throws Exception {
+        mockMvc.perform(get("/").param("gender", "men"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("name=\"gender\" value=\"men\" class=\"sr-only\" checked=\"checked\"")))
+                .andExpect(content().string(containsString("Relaxed Sand Beige &amp; Light Blue")))
+                .andExpect(content().string(not(containsString("value=\"skirt\""))))
+                .andExpect(content().string(containsString("이준호님의 체형 분석")));
+
+        mockMvc.perform(get("/api/looks").param("gender", "men").param("lang", "en"))
+                .andExpect(jsonPath("$[0].items[0].name").value("Semi-Oversized Wool Blazer"));
+    }
+
+    @Test
     void staticAdsTxtIsServed() throws Exception {
         mockMvc.perform(get("/ads.txt"))
                 .andExpect(status().isOk())
@@ -132,7 +175,11 @@ class StylingControllerTest {
                 "/images/user-reference.jpg",
                 "/images/look-01-modern-office.jpg",
                 "/images/look-02-weekend-minimal.jpg",
-                "/images/look-03-evening-date.jpg"
+                "/images/look-03-evening-date.jpg",
+                "/images/men/user-reference.svg",
+                "/images/men/look-01-modern-office.svg",
+                "/images/men/look-02-weekend-minimal.svg",
+                "/images/men/look-03-evening-date.svg"
         }) {
             mockMvc.perform(get(path))
                     .andExpect(status().isOk());

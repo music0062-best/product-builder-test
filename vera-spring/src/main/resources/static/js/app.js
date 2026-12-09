@@ -4,6 +4,8 @@
 
   const I18N = window.VERA_I18N || {};
   const URLS = window.VERA_URLS || { page: '/', api: '/api/recommendations' };
+  // Demo profile of the current gender; untouched values are left out of URLs so they follow the gender
+  const DEFAULTS = window.VERA_DEFAULTS || {};
 
   let activeIndex = Number(window.VERA_ACTIVE_INDEX) || 0;
   const savedSet = new Set();
@@ -46,6 +48,7 @@
   const summaryBodyNote = document.getElementById('summary-body-note');
   const preferencesPanel = document.getElementById('style-preferences');
   const prefBudget = document.getElementById('pref-budget');
+  const genderInputs = document.querySelectorAll('input[name="gender"]');
 
   let toastTimer;
   function showToast(msg) {
@@ -71,12 +74,14 @@
 
   // ---------- Request parameters & URL state ----------
 
-  function buildParams() {
+  function buildParams(options) {
+    const keepDefaults = !(options && options.dropDefaults);
     const params = new URLSearchParams();
-    // The untouched demo name is omitted so it follows the language
-    if (applied.name !== I18N.defaultName) params.set('name', applied.name);
-    params.set('height', applied.height);
-    params.set('weight', applied.weight);
+    if (result.gender && result.gender !== 'women') params.set('gender', result.gender);
+    // The untouched demo name is omitted so it follows the language and gender
+    if (applied.name !== DEFAULTS.name) params.set('name', applied.name);
+    if (keepDefaults || applied.height !== DEFAULTS.height) params.set('height', applied.height);
+    if (keepDefaults || applied.weight !== DEFAULTS.weight) params.set('weight', applied.weight);
 
     const fit = document.querySelector('input[name="pref-fit"]:checked');
     const tone = document.querySelector('input[name="pref-tone"]:checked');
@@ -234,6 +239,18 @@
       const params = buildParams();
       params.set('look', activeIndex);
       params.set('lang', target);
+      window.location.assign(URLS.page + '?' + params.toString());
+    });
+  });
+
+  // Gender switches the whole catalog, so reload; unchanged demo measurements give way to the other gender's
+  genderInputs.forEach(function (input) {
+    input.addEventListener('change', function () {
+      if (!input.checked || input.value === result.gender) return;
+      const params = buildParams({ dropDefaults: true });
+      params.delete('gender');
+      if (input.value !== 'women') params.set('gender', input.value);
+      params.set('look', activeIndex);
       window.location.assign(URLS.page + '?' + params.toString());
     });
   });

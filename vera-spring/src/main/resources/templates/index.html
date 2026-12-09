@@ -19,9 +19,9 @@
   <script th:inline="javascript">
     window.VERA_STATE = /*[[${result}]]*/ null;
     window.VERA_ACTIVE_INDEX = /*[[${activeIndex}]]*/ 0;
+    window.VERA_DEFAULTS = { name: /*[[${defaultName}]]*/ '', height: /*[[${defaultHeight}]]*/ 0, weight: /*[[${defaultWeight}]]*/ 0 };
     window.VERA_URLS = { page: /*[[@{/}]]*/ '/', api: /*[[@{/api/recommendations}]]*/ '/api/recommendations' };
     window.VERA_I18N = {
-      defaultName: /*[[#{default.name}]]*/ '',
       itemAvoided: /*[[#{item.avoided}]]*/ '',
       toastUnsaved: /*[[#{js.toast.unsaved}]]*/ '',
       toastSaved: /*[[#{js.toast.saved}]]*/ '',

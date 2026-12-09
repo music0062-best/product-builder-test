@@ -1,5 +1,7 @@
 package com.vera.styling.controller;
 
+import com.vera.styling.domain.AvoidCategory;
+import com.vera.styling.domain.Gender;
 import com.vera.styling.domain.Lang;
 import com.vera.styling.model.RecommendationQuery;
 import com.vera.styling.model.RecommendationResult;
@@ -15,13 +17,14 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
 /**
  * Serves the VÉRA styling result page and the recommendation JSON API.
  *
- * <p>Both accept the same optional parameters: {@code name, height, weight, fit, tone, avoid, budget}
+ * <p>Both accept the same optional parameters: {@code gender, name, height, weight, fit, tone, avoid, budget}
  * (see {@link RecommendationQuery}); {@code lang=ko|en} switches the language.
  * Unparseable values are ignored and fall back to defaults.
  */
@@ -53,6 +56,7 @@ public class StylingController {
                         Model model) {
         Lang lang = Lang.from(locale);
         RecommendationResult result = lookService.recommend(query, lang);
+        Gender gender = Gender.fromCode(result.gender(), Gender.WOMEN);
         List<StylingLook> looks = result.looks();
         int activeIndex = lookIndex == null || lookIndex < 0 || lookIndex >= looks.size()
                 ? result.bestIndex()
@@ -61,6 +65,12 @@ public class StylingController {
         model.addAttribute("result", result);
         model.addAttribute("seo", seoService.metadata(lang));
         model.addAttribute("lang", result.lang());
+        model.addAttribute("gender", result.gender());
+        model.addAttribute("genders", Arrays.stream(Gender.values()).map(Gender::code).toList());
+        model.addAttribute("avoidOptions", gender.avoidable().stream().map(AvoidCategory::code).toList());
+        model.addAttribute("defaultName", lookService.defaultName(gender, lang));
+        model.addAttribute("defaultHeight", gender.defaultHeight());
+        model.addAttribute("defaultWeight", gender.defaultWeight());
         model.addAttribute("profile", result.profile());
         model.addAttribute("prefs", result.preferences());
         model.addAttribute("looks", looks);
@@ -79,10 +89,11 @@ public class StylingController {
         return lookService.recommend(query, Lang.from(locale));
     }
 
-    /** Looks personalized for the default profile and preferences. */
+    /** Looks personalized for the default profile and preferences of a gender ({@code ?gender=men}; women by default). */
     @GetMapping("/api/looks")
     @ResponseBody
-    public List<StylingLook> getLooks(Locale locale) {
-        return lookService.recommend(RecommendationQuery.empty(), Lang.from(locale)).looks();
+    public List<StylingLook> getLooks(@RequestParam(name = "gender", required = false) String gender, Locale locale) {
+        RecommendationQuery query = new RecommendationQuery(gender, null, null, null, null, null, null, null);
+        return lookService.recommend(query, Lang.from(locale)).looks();
     }
 }

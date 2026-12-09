@@ -5,6 +5,7 @@ import com.vera.styling.domain.BodyProfile;
 import com.vera.styling.domain.BodyTrait;
 import com.vera.styling.domain.CandidateItem;
 import com.vera.styling.domain.Fit;
+import com.vera.styling.domain.Gender;
 import com.vera.styling.domain.ItemScore;
 import com.vera.styling.domain.Localized;
 import com.vera.styling.domain.LookRecommendation;
@@ -33,6 +34,23 @@ class StyleRecommenderTest {
                 .containsExactly(BodyTrait.TALL, BodyTrait.BALANCED, BodyTrait.TALL);
         assertThat(BodyProfile.analyze(160, 75).frame()).isEqualTo(BodyTrait.FULL);
         assertThat(BodyProfile.analyze(170, 50).frame()).isEqualTo(BodyTrait.SLIM);
+    }
+
+    @Test
+    void analyzeUsesTallerHeightClassesForMen() {
+        assertThat(BodyProfile.analyze(Gender.MEN, 165, 60).height()).isEqualTo(BodyTrait.PETITE);
+        assertThat(BodyProfile.analyze(Gender.MEN, 175, 70).height()).isEqualTo(BodyTrait.AVERAGE);
+        assertThat(BodyProfile.analyze(Gender.MEN, 182, 75).height()).isEqualTo(BodyTrait.TALL);
+        // 165cm is average for women but petite for men
+        assertThat(BodyProfile.analyze(Gender.WOMEN, 165, 55).height()).isEqualTo(BodyTrait.AVERAGE);
+    }
+
+    @Test
+    void menCatalogHasThreeLooksWithoutWomenOnlyCategories() {
+        assertThat(catalog.looks(Gender.MEN)).hasSize(3);
+        assertThat(catalog.looks(Gender.MEN)).flatExtracting(look -> look.slots())
+                .flatExtracting(slot -> slot.candidates())
+                .allSatisfy(item -> assertThat(Gender.MEN.avoidable()).containsAll(item.categories()));
     }
 
     @Test

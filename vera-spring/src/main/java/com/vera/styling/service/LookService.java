@@ -4,6 +4,7 @@ import com.vera.styling.domain.AvoidCategory;
 import com.vera.styling.domain.BodyProfile;
 import com.vera.styling.domain.CandidateItem;
 import com.vera.styling.domain.Fit;
+import com.vera.styling.domain.Gender;
 import com.vera.styling.domain.ItemScore;
 import com.vera.styling.domain.Lang;
 import com.vera.styling.domain.LookRecommendation;
@@ -36,14 +37,13 @@ import java.util.stream.IntStream;
 @Service
 public class LookService {
 
-    public static final int DEFAULT_HEIGHT = 168;
-    public static final int DEFAULT_WEIGHT = 54;
     public static final int MIN_HEIGHT = 130;
     public static final int MAX_HEIGHT = 220;
     public static final int MIN_WEIGHT = 30;
     public static final int MAX_WEIGHT = 180;
     private static final int MAX_NAME_LENGTH = 30;
     private static final String PHOTO_URL = "/images/user-reference.jpg";
+    private static final String MEN_PHOTO_URL = "/images/men/user-reference.svg";
 
     private final LookCatalog catalog;
     private final StyleRecommender recommender;
@@ -57,30 +57,33 @@ public class LookService {
 
     public RecommendationResult recommend(RecommendationQuery query, Lang lang) {
         Locale locale = lang.locale();
-        int height = clamp(query.height(), MIN_HEIGHT, MAX_HEIGHT, DEFAULT_HEIGHT);
-        int weight = clamp(query.weight(), MIN_WEIGHT, MAX_WEIGHT, DEFAULT_WEIGHT);
-        String name = resolveName(query.name(), locale);
-        StylePreferences prefs = toPreferences(query);
-        BodyProfile body = BodyProfile.analyze(height, weight);
+        Gender gender = Gender.fromCode(query.gender(), Gender.WOMEN);
+        int height = clamp(query.height(), MIN_HEIGHT, MAX_HEIGHT, gender.defaultHeight());
+        int weight = clamp(query.weight(), MIN_WEIGHT, MAX_WEIGHT, gender.defaultWeight());
+        String name = resolveName(query.name(), gender, locale);
+        StylePreferences prefs = toPreferences(query, gender);
+        BodyProfile body = BodyProfile.analyze(gender, height, weight);
 
-        List<LookRecommendation> recommendations = catalog.looks().stream()
+        List<LookRecommendation> recommendations = catalog.looks(gender).stream()
                 .map(look -> recommender.recommend(look, body, prefs))
                 .toList();
         int bestIndex = recommender.bestIndex(recommendations);
 
         List<StylingLook> looks = IntStream.range(0, recommendations.size())
-                .mapToObj(i -> toView(recommendations.get(i), i == bestIndex, body, height, weight, lang))
+                .mapToObj(i -> toView(recommendations.get(i), i == bestIndex, body, gender, height, weight, lang))
                 .toList();
 
         String bodyNote = msg("body.note", locale,
                 msg("height." + body.height().code(), locale),
-                msg("frame." + body.frame().code(), locale),
+                msg(gender, "frame." + body.frame().code(), locale),
                 msg("toneNote." + prefs.tone().code(), locale));
         UserProfile profile = new UserProfile(
-                name, height, weight, msg("summary.title", locale, name), bodyNote, PHOTO_URL);
+                name, height, weight, msg("summary.title", locale, name), bodyNote,
+                gender == Gender.MEN ? MEN_PHOTO_URL : PHOTO_URL);
 
         return new RecommendationResult(
                 lang.code(),
+                gender.code(),
                 profile,
                 new BodyAnalysis(body.height().code(), body.frame().code(), body.focus().code(), body.bmi()),
                 new PreferenceView(prefs.fit().code(), prefs.tone().code(),
@@ -89,7 +92,12 @@ public class LookService {
                 looks);
     }
 
-    private StylingLook toView(LookRecommendation rec, boolean best, BodyProfile body,
+    /** The demo name shown when no name was given, which differs per gender. */
+    public String defaultName(Gender gender, Lang lang) {
+        return msg(gender, "default.name", lang.locale());
+    }
+
+    private StylingLook toView(LookRecommendation rec, boolean best, BodyProfile body, Gender gender,
                                int height, int weight, Lang lang) {
         Locale locale = lang.locale();
         LookTemplate look = rec.look();
@@ -117,7 +125,7 @@ public class LookService {
         Set<String> colors = new LinkedHashSet<>();
         picked.forEach(item -> colors.add(item.color().get(lang)));
 
-        String frameLabel = msg("frame." + body.frame().code(), locale).toLowerCase(locale);
+        String frameLabel = msg(gender, "frame." + body.frame().code(), locale).toLowerCase(locale);
         String garmentSummary = msg(rec.overBudget() ? "garment.summaryOver" : "garment.summary", locale,
                 String.valueOf(items.size()), formatPrice(rec.total()));
 
@@ -131,10 +139,10 @@ public class LookService {
                 title,
                 look.image(),
                 look.alt().get(lang),
-                msg("fitTag." + body.focus().code(), locale),
+                msg(gender, "fitTag." + body.focus().code(), locale),
                 "MATCH " + rec.match() + "%",
                 msg("look.summary", locale, String.valueOf(height), String.valueOf(weight), frameLabel, look.tail().get(lang)),
-                look.tip().get(lang) + " " + msg("bodyTip." + body.focus().code(), locale),
+                look.tip().get(lang) + " " + msg(gender, "bodyTip." + body.focus().code(), locale),
                 msg("colors.label", locale, String.join(" · ", colors)),
                 garmentSummary,
                 rec.total(),
@@ -143,13 +151,14 @@ public class LookService {
                 List.copyOf(items));
     }
 
-    private StylePreferences toPreferences(RecommendationQuery query) {
+    private StylePreferences toPreferences(RecommendationQuery query, Gender gender) {
         Set<AvoidCategory> avoid = EnumSet.noneOf(AvoidCategory.class);
         if (query.avoid() != null) {
             query.avoid().stream()
                     .filter(Objects::nonNull)
                     .map(code -> AvoidCategory.fromCode(code, null))
                     .filter(Objects::nonNull)
+                    .filter(gender.avoidable()::contains)
                     .forEach(avoid::add);
         }
         int budget = query.budget() == null ? 0 : Math.max(0, query.budget());
@@ -160,9 +169,9 @@ public class LookService {
                 budget);
     }
 
-    private String resolveName(String rawName, Locale locale) {
+    private String resolveName(String rawName, Gender gender, Locale locale) {
         if (rawName == null) {
-            return msg("default.name", locale);
+            return msg(gender, "default.name", locale);
         }
         String trimmed = rawName.strip();
         if (trimmed.isEmpty()) {
@@ -180,6 +189,17 @@ public class LookService {
 
     private static String formatPrice(int price) {
         return "₩" + NumberFormat.getIntegerInstance(Locale.KOREA).format(price);
+    }
+
+    /** A message with a {@code men.}-prefixed override for men, falling back to the shared key. */
+    private String msg(Gender gender, String code, Locale locale, Object... args) {
+        if (gender == Gender.MEN) {
+            String override = messages.getMessage("men." + code, args.length == 0 ? null : args, null, locale);
+            if (override != null) {
+                return override;
+            }
+        }
+        return msg(code, locale, args);
     }
 
     private String msg(String code, Locale locale, Object... args) {

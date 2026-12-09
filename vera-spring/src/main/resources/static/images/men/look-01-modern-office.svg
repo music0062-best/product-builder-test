@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 1200" width="896" height="1200" role="img">
+  <rect width="896" height="1200" fill="#F3EDE6"/>
+  <rect y="1010" width="896" height="190" fill="#E6DCD1"/>
+  <ellipse cx="448" cy="1150" rx="250" ry="22" fill="#000" opacity="0.08"/>
+  <path d="M448,118 L448,96 Q448,70 470,70 Q492,70 492,92" fill="none" stroke="#6E5A53" stroke-width="7" stroke-linecap="round"/>
+  <path d="M340,168 L448,118 L556,168" fill="none" stroke="#6E5A53" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M330,600 L566,600 L606,1060 L470,1060 L448,700 L426,1060 L290,1060 Z" fill="#3E3E42" />
+  <rect x="330" y="600" width="236" height="26" fill="#343438"/>
+  <path d="M389,640 L369,1050 M507,640 L527,1050" stroke="#313134" stroke-width="3"/>
+  <path d="M300,1078 L420,1078 L432,1105 L440,1132 L270,1132 L268,1112 Z" fill="#4A2C20" />
+  <path d="M596,1078 L476,1078 L464,1105 L456,1132 L626,1132 L628,1112 Z" fill="#4A2C20" />
+  <rect x="266" y="1126" width="176" height="8" fill="#331E16"/>
+  <rect x="454" y="1126" width="176" height="8" fill="#331E16"/>
+  <path d="M448,150 L350,170 L270,215 L215,520 L265,535 L315,300 L320,620 L448,620 L448,620 L576,620 L581,300 L631,535 L681,520 L626,215 L546,170 L448,150 Z" fill="#F7F5F0" />
+  <path d="M448,205 L410,152 L426,140 L448,160 L470,140 L486,152 Z" fill="#D1D0CC" />
+  <path d="M448,205 L448,610" stroke="#C5C4C0" stroke-width="3"/>
+  <circle cx="458" cy="280" r="5" fill="#B9B7B4"/>
+  <circle cx="458" cy="360" r="5" fill="#B9B7B4"/>
+  <circle cx="458" cy="440" r="5" fill="#B9B7B4"/>
+  <circle cx="458" cy="520" r="5" fill="#B9B7B4"/>
+  <path d="M440,160 L345,172 L262,218 L200,560 L255,575 L305,320 L300,670 L440,670 L440,440 L400,250 Z" fill="#B98B5E" />
+  <path d="M456,160 L551,172 L634,218 L696,560 L641,575 L591,320 L596,670 L456,670 L456,440 L496,250 Z" fill="#B98B5E" />
+  <path d="M440,160 L378,175 L360,215 L395,250 L372,268 L440,440 Z" fill="#A27A52" />
+  <path d="M456,160 L518,175 L536,215 L501,250 L524,268 L456,440 Z" fill="#A27A52" />
+  <circle cx="452" cy="470" r="7" fill="#6F5338"/>
+  <circle cx="452" cy="560" r="7" fill="#6F5338"/>
+  <rect x="320" y="540" width="80" height="8" fill="#946F4B"/>
+  <rect x="496" y="540" width="80" height="8" fill="#946F4B"/>
+</svg>
