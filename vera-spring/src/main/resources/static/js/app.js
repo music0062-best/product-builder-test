@@ -116,6 +116,18 @@
       });
   }
 
+  // Remember the inputs server-side (cookie-keyed profile) so the next visit starts from them.
+  // keepalive lets the save finish even when the page is navigating away (gender switch).
+  function saveProfile(params) {
+    if (!URLS.profile) return;
+    fetch(URLS.profile, {
+      method: 'POST',
+      body: params || buildParams(),
+      credentials: 'same-origin',
+      keepalive: true
+    }).catch(function () { /* best-effort */ });
+  }
+
   // ---------- Rendering ----------
 
   function renderSummary() {
@@ -250,6 +262,7 @@
       const params = buildParams({ dropDefaults: true });
       params.delete('gender');
       if (input.value !== 'women') params.set('gender', input.value);
+      saveProfile(new URLSearchParams(params));
       params.set('look', activeIndex);
       window.location.assign(URLS.page + '?' + params.toString());
     });
@@ -316,6 +329,7 @@
     fetchRecommendations()
       .then(function (data) {
         if (!data) return;
+        saveProfile();
         renderSummary();
         selectLook(data.bestIndex);
         showToast(fillTemplate(I18N.toastProfileUpdated, {
@@ -335,6 +349,7 @@
     fetchRecommendations()
       .then(function (data) {
         if (!data) return;
+        saveProfile();
         renderSummary();
         selectLook(activeIndex);
         showToast(I18N.toastPrefsUpdated);
