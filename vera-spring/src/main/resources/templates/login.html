@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko" th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/auth :: head(#{auth.login.title})}"></head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+    <div th:replace="~{fragments/auth :: topbar}"></div>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      <aside th:replace="~{fragments/auth :: benefits}"></aside>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <nav th:replace="~{fragments/auth :: tabs('login')}"></nav>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" th:text="#{auth.login.heading}">다시 오셨네요</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" th:text="#{auth.login.sub}">로그인하면 저장해 둔 체형과 스타일 선호로 바로 추천을 보여드려요.</p>
+        </div>
+
+        <p th:if="${param.reset != null}" id="login-reset" role="status"
+           class="flex items-start gap-gutter-sm bg-light-secondary-container text-light-on-surface rounded px-gutter-md py-gutter-sm font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span th:text="#{recovery.reset.done}">비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.</span>
+        </p>
+
+        <p th:if="${param.error != null}" id="login-error" role="alert"
+           class="flex items-start gap-gutter-sm bg-light-error-container text-light-on-error-container rounded px-gutter-md py-gutter-sm font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+          <span th:text="#{auth.login.error}">이메일 또는 비밀번호가 올바르지 않습니다.</span>
+        </p>
+
+        <!-- Processed by Spring Security; th:action adds the CSRF token -->
+        <form th:action="@{/login}" method="post" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" class="font-label text-label-md text-light-on-surface" th:text="#{auth.email}">이메일</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" name="email" type="email" required autofocus autocomplete="username" maxlength="255"
+                     th:placeholder="#{auth.placeholder.email}" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-password" class="font-label text-label-md text-light-on-surface" th:text="#{auth.password}">비밀번호</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" name="password" type="password" required autocomplete="current-password"
+                     th:placeholder="#{auth.placeholder.password}" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded pl-10 pr-11 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button type="button" data-password-toggle="login-password" aria-pressed="false" th:aria-label="#{auth.showPassword}" class="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex justify-end gap-gutter-sm font-label text-label-md text-light-on-surface-variant -mt-gutter-xs">
+            <a th:href="@{/find-id}" class="hover:text-light-on-surface hover:underline underline-offset-4" th:text="#{recovery.findId}">아이디 찾기</a>
+            <span aria-hidden="true">·</span>
+            <a th:href="@{/forgot-password}" class="hover:text-light-on-surface hover:underline underline-offset-4" th:text="#{recovery.forgotPassword}">비밀번호 찾기</a>
+          </div>
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-lg py-3 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span th:text="#{auth.login.submit}">로그인</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-gutter-sm" aria-hidden="true">
+          <span class="flex-1 h-px bg-light-outline-variant"></span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+          <p class="font-body text-body-md text-light-on-surface-variant" th:text="#{auth.login.noAccount}">처음이신가요? 1분이면 가입할 수 있어요.</p>
+          <a th:href="@{/signup}" class="inline-flex items-center justify-center gap-gutter-xs border border-light-primary text-light-on-surface font-label text-label-lg px-gutter-md py-2 rounded hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span th:text="#{auth.signup}">회원가입</span>
+          </a>
+        </div>
+
+        <a th:href="@{/}" class="sm:hidden text-center font-label text-label-md text-light-on-surface-variant underline underline-offset-4" th:text="#{auth.continueGuest}">로그인 없이 둘러보기</a>
+      </section>
+    </main>
+  </div>
+  <script th:replace="~{fragments/auth :: scripts}"></script>
+</body>
+</html>

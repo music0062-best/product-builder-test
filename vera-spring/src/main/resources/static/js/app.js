@@ -123,9 +123,19 @@
     fetch(URLS.profile, {
       method: 'POST',
       body: params || buildParams(),
+      headers: csrfHeaders(),
       credentials: 'same-origin',
       keepalive: true
     }).catch(function () { /* best-effort */ });
+  }
+
+  // Spring Security rejects POST/DELETE without the CSRF token the page was rendered with
+  function csrfHeaders() {
+    const token = document.querySelector('meta[name="_csrf"]');
+    const header = document.querySelector('meta[name="_csrf_header"]');
+    const headers = {};
+    if (token && header) headers[header.content] = token.content;
+    return headers;
   }
 
   // ---------- Rendering ----------

@@ -31,6 +31,31 @@
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
           <span data-design-text-token="label-lg" th:text="#{btn.regenerate}">다른 코디</span>
         </button>
+
+        <span class="hidden sm:block w-px h-6 bg-light-outline-variant mx-gutter-xs" aria-hidden="true"></span>
+        <!-- Account: one clear entry point when signed out; name badge and logout when signed in -->
+        <div id="account-menu" class="inline-flex items-center gap-gutter-xs">
+          <a th:if="${currentUser == null}" th:href="@{/login}"
+             class="inline-flex items-center gap-gutter-xs bg-light-surface-container-lowest text-light-on-surface border border-light-primary font-label text-label-md sm:text-label-lg px-gutter-sm sm:px-gutter-md py-2 sm:py-2.5 rounded-full hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+            <span class="sm:hidden" th:text="#{auth.login}">로그인</span>
+            <span class="hidden sm:inline" th:text="#{auth.entry}">로그인 · 회원가입</span>
+          </a>
+          <th:block th:if="${currentUser != null}">
+            <span class="inline-flex items-center gap-gutter-xs bg-light-secondary-container text-light-on-surface rounded-full pl-1 pr-gutter-sm py-1 font-label text-label-md sm:text-label-lg">
+              <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-label-md" aria-hidden="true"
+                    th:text="${#strings.toUpperCase(#strings.substring(currentUser.displayName, 0, 1))}">서</span>
+              <span class="max-w-[8rem] truncate" th:text="#{auth.greeting(${currentUser.displayName})}">서연님</span>
+            </span>
+            <form th:action="@{/logout}" method="post" class="inline-flex">
+              <button type="submit" th:title="#{auth.logout}" th:aria-label="#{auth.logout}"
+                      class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md px-gutter-xs py-2 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span class="hidden md:inline" th:text="#{auth.logout}">로그아웃</span>
+              </button>
+            </form>
+          </th:block>
+        </div>
       </div>
     </div>
   </header>

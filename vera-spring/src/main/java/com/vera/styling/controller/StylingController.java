@@ -7,6 +7,7 @@ import com.vera.styling.model.RecommendationQuery;
 import com.vera.styling.model.RecommendationResult;
 import com.vera.styling.model.StylingLook;
 import com.vera.styling.persistence.RecommendationLogEntity.Channel;
+import com.vera.styling.security.VeraUserDetails;
 import com.vera.styling.service.LookService;
 import com.vera.styling.service.ProfileService;
 import com.vera.styling.service.RecommendationLogService;
@@ -16,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -44,12 +46,13 @@ import java.util.stream.Stream;
  *
  * <p>Saved profiles: {@code POST /api/profile} (same parameters) saves the visitor's inputs under the id in the
  * {@value #PROFILE_COOKIE} cookie, and {@code GET /} without parameters then starts from them;
- * {@code DELETE /api/profile} forgets them. Recommendations computed from explicit parameters are recorded.
+ * {@code DELETE /api/profile} forgets them. When signed in, the account's profile is used instead of the cookie's.
+ * Recommendations computed from explicit parameters are recorded.
  */
 @Controller
 public class StylingController {
 
-    static final String PROFILE_COOKIE = "vera-profile";
+    public static final String PROFILE_COOKIE = "vera-profile";
     private static final Duration PROFILE_COOKIE_AGE = Duration.ofDays(365);
 
     private final LookService lookService;
@@ -80,10 +83,11 @@ public class StylingController {
                         BindingResult ignoredBindingErrors,
                         @RequestParam(name = "look", required = false) Integer lookIndex,
                         @CookieValue(name = PROFILE_COOKIE, required = false) String profileCookie,
+                        @AuthenticationPrincipal VeraUserDetails user,
                         Locale locale,
                         Model model) {
         Lang lang = Lang.from(locale);
-        UUID profileId = existingProfile(profileCookie);
+        UUID profileId = currentProfile(user, profileCookie);
         boolean explicit = hasInput(query);
         if (!explicit && profileId != null) {
             query = profileService.savedQuery(profileId).orElse(query);
@@ -123,21 +127,30 @@ public class StylingController {
     public RecommendationResult recommendations(@ModelAttribute RecommendationQuery query,
                                                 BindingResult ignoredBindingErrors,
                                                 @CookieValue(name = PROFILE_COOKIE, required = false) String profileCookie,
+                                                @AuthenticationPrincipal VeraUserDetails user,
                                                 Locale locale) {
         RecommendationResult result = lookService.recommend(query, Lang.from(locale));
-        logService.record(result, Channel.API, existingProfile(profileCookie));
+        logService.record(result, Channel.API, currentProfile(user, profileCookie));
         return result;
     }
 
-    /** Saves the visitor's inputs (normalized like a recommendation) and sets the profile cookie. */
+    /**
+     * Saves the visitor's inputs (normalized like a recommendation): into the account's profile when signed in,
+     * otherwise into the cookie's profile, setting the cookie.
+     */
     @PostMapping("/api/profile")
     public ResponseEntity<Void> saveProfile(@ModelAttribute RecommendationQuery query,
                                             BindingResult ignoredBindingErrors,
                                             @CookieValue(name = PROFILE_COOKIE, required = false) String profileCookie,
+                                            @AuthenticationPrincipal VeraUserDetails user,
                                             Locale locale,
                                             HttpServletRequest request) {
         RecommendationResult result = lookService.recommend(query, Lang.from(locale));
-        UUID id = profileService.save(parseId(profileCookie), query, result);
+        Long userId = user == null ? null : user.getId();
+        UUID id = profileService.save(userId, parseId(profileCookie), query, result);
+        if (userId != null) {
+            return ResponseEntity.noContent().build();
+        }
         return ResponseEntity.noContent()
                 .header(HttpHeaders.SET_COOKIE, profileCookie(request, id.toString(), PROFILE_COOKIE_AGE).toString())
                 .build();
@@ -146,8 +159,9 @@ public class StylingController {
     /** Deletes the visitor's saved profile and clears the cookie; their recommendation history is kept anonymously. */
     @DeleteMapping("/api/profile")
     public ResponseEntity<Void> deleteProfile(@CookieValue(name = PROFILE_COOKIE, required = false) String profileCookie,
+                                              @AuthenticationPrincipal VeraUserDetails user,
                                               HttpServletRequest request) {
-        profileService.delete(existingProfile(profileCookie));
+        profileService.delete(currentProfile(user, profileCookie));
         return ResponseEntity.noContent()
                 .header(HttpHeaders.SET_COOKIE, profileCookie(request, "", Duration.ZERO).toString())
                 .build();
@@ -161,12 +175,14 @@ public class StylingController {
         return lookService.recommend(query, Lang.from(locale)).looks();
     }
 
-    private UUID existingProfile(String cookie) {
-        UUID id = parseId(cookie);
-        return profileService.find(id).isPresent() ? id : null;
+    /** Id of the profile this visitor uses (see {@link ProfileService#current}), or {@code null}. */
+    private UUID currentProfile(VeraUserDetails user, String cookie) {
+        return profileService.current(user == null ? null : user.getId(), parseId(cookie))
+                .map(p -> p.getId())
+                .orElse(null);
     }
 
-    private static UUID parseId(String cookie) {
+    public static UUID parseId(String cookie) {
         if (cookie == null || cookie.isBlank()) {
             return null;
         }

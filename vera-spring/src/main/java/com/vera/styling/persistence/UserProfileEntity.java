@@ -14,8 +14,8 @@ import java.time.Instant;
 import java.util.UUID;
 
 /**
- * A visitor's saved measurements and preferences ({@code user_profile}). There is no login: the id lives in the
- * visitor's {@code vera-profile} cookie.
+ * A visitor's saved measurements and preferences ({@code user_profile}). Anonymous visitors find theirs by the id in
+ * the {@code vera-profile} cookie; a signed-in user's profile is linked to their account by {@code user_id}.
  */
 @Entity
 @Table(name = "user_profile")
@@ -60,6 +60,10 @@ public class UserProfileEntity {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    /** Owning account; {@code null} for an anonymous profile. */
+    @Column(name = "user_id")
+    private Long userId;
+
     protected UserProfileEntity() {
     }
 
@@ -82,6 +86,10 @@ public class UserProfileEntity {
         this.updatedAt = now;
     }
 
+    public void assignTo(Long userId) {
+        this.userId = userId;
+    }
+
     public UUID getId() { return id; }
     public String getName() { return name; }
     public Gender getGender() { return gender; }
@@ -93,4 +101,5 @@ public class UserProfileEntity {
     public int getBudget() { return budget; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
+    public Long getUserId() { return userId; }
 }

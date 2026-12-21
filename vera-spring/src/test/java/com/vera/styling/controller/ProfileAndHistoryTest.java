@@ -20,6 +20,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -45,7 +46,7 @@ class ProfileAndHistoryTest {
 
     @Test
     void savedProfileIsStoredNormalizedAndRestoredOnNextVisit() throws Exception {
-        String id = mockMvc.perform(post("/api/profile")
+        String id = mockMvc.perform(post("/api/profile").with(csrf())
                         .param("gender", "men").param("name", "  민수  ")
                         .param("height", "181").param("weight", "999")
                         .param("tone", "dark").param("avoid", "knit", "skirt"))
@@ -74,7 +75,7 @@ class ProfileAndHistoryTest {
                 .andExpect(content().string(containsString("지아님의 체형 분석")));
 
         // Saving again with the cookie updates the same profile
-        mockMvc.perform(post("/api/profile").param("height", "165").cookie(new Cookie(COOKIE, id)))
+        mockMvc.perform(post("/api/profile").with(csrf()).param("height", "165").cookie(new Cookie(COOKIE, id)))
                 .andExpect(status().isNoContent())
                 .andExpect(cookie().value(COOKIE, id));
         assertThat(profiles.findById(UUID.fromString(id)).orElseThrow().getHeightCm()).isEqualTo(165);
@@ -82,7 +83,7 @@ class ProfileAndHistoryTest {
 
     @Test
     void recommendationsAreRecordedWithTheVisitorsProfile() throws Exception {
-        String id = mockMvc.perform(post("/api/profile").param("height", "160"))
+        String id = mockMvc.perform(post("/api/profile").with(csrf()).param("height", "160"))
                 .andReturn().getResponse().getCookie(COOKIE).getValue();
         long before = logs.count();
 
@@ -120,12 +121,12 @@ class ProfileAndHistoryTest {
 
     @Test
     void deletingTheProfileClearsCookieAndKeepsHistoryAnonymously() throws Exception {
-        String id = mockMvc.perform(post("/api/profile").param("height", "170"))
+        String id = mockMvc.perform(post("/api/profile").with(csrf()).param("height", "170"))
                 .andReturn().getResponse().getCookie(COOKIE).getValue();
         mockMvc.perform(get("/api/recommendations").param("height", "170").cookie(new Cookie(COOKIE, id)));
         Long logId = latestLog().getId();
 
-        mockMvc.perform(delete("/api/profile").cookie(new Cookie(COOKIE, id)))
+        mockMvc.perform(delete("/api/profile").with(csrf()).cookie(new Cookie(COOKIE, id)))
                 .andExpect(status().isNoContent())
                 .andExpect(cookie().maxAge(COOKIE, 0));
 

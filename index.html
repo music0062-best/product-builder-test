@@ -578,6 +578,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
       </section>
+
+      <!-- Share buttons, bottom right of the main content -->
+      <div class="flex justify-end">
+        <!-- AddToAny BEGIN -->
+        <div class="a2a_kit a2a_kit_size_32 a2a_default_style">
+          <a class="a2a_dd" href="https://www.addtoany.com/share"></a>
+          <a class="a2a_button_facebook"></a>
+          <a class="a2a_button_kakao"></a>
+          <a class="a2a_button_line"></a>
+          <a class="a2a_button_telegram"></a>
+          <a class="a2a_button_google_gmail"></a>
+        </div>
+        <script>
+          // Skip the "Thanks for sharing" popup AddToAny shows after a share
+          var a2a_config = a2a_config || {};
+          a2a_config.thanks = { postShare: false };
+        </script>
+        <script defer src="https://static.addtoany.com/menu/page.js"></script>
+        <!-- AddToAny END -->
+      </div>
     </main>
 
     <!-- Subtle Status Toast -->

@@ -18,7 +18,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Saves a visitor's measurements and preferences so a later visit can start from them.
+ * Saves a visitor's measurements and preferences so a later visit can start from them: per account when signed in,
+ * per browser (cookie) otherwise.
  * Values are stored as normalized by {@link LookService}, except the name, which is kept as entered
  * so an absent name keeps following the language.
  */
@@ -37,6 +38,27 @@ public class ProfileService {
         return id == null ? Optional.empty() : profiles.findById(id);
     }
 
+    /**
+     * The profile this visitor uses: the account's when signed in ({@code userId} not null), otherwise the
+     * anonymous profile named by the cookie. A cookie never reaches a profile that belongs to an account.
+     */
+    @Transactional(readOnly = true)
+    public Optional<UserProfileEntity> current(Long userId, UUID cookieId) {
+        return userId != null ? profiles.findByUserId(userId) : anonymous(cookieId);
+    }
+
+    /**
+     * On login or signup: if the account has no profile yet, the anonymous profile from this browser's cookie
+     * becomes the account's, so inputs made before signing in are kept.
+     */
+    @Transactional
+    public void claim(Long userId, UUID cookieId) {
+        if (userId == null || profiles.findByUserId(userId).isPresent()) {
+            return;
+        }
+        anonymous(cookieId).ifPresent(p -> p.assignTo(userId));
+    }
+
     /** The saved profile as request parameters, for rebuilding the visitor's last recommendation. */
     @Transactional(readOnly = true)
     public Optional<RecommendationQuery> savedQuery(UUID id) {
@@ -52,14 +74,19 @@ public class ProfileService {
     }
 
     /**
-     * Creates or updates the profile with the given id; a {@code null} or unknown id creates a new profile.
+     * Saves the visitor's inputs into their {@link #current} profile, creating one if there is none: owned by the
+     * account when signed in, otherwise anonymous (a {@code null} or unknown cookie id creates a new profile).
      *
      * @return the id of the saved profile
      */
     @Transactional
-    public UUID save(UUID id, RecommendationQuery query, RecommendationResult result) {
+    public UUID save(Long userId, UUID cookieId, RecommendationQuery query, RecommendationResult result) {
         var now = Instant.now();
-        UserProfileEntity profile = find(id).orElseGet(() -> new UserProfileEntity(UUID.randomUUID(), now));
+        UserProfileEntity profile = current(userId, cookieId).orElseGet(() -> {
+            var created = new UserProfileEntity(UUID.randomUUID(), now);
+            created.assignTo(userId);
+            return created;
+        });
         PreferenceView prefs = result.preferences();
         profile.update(
                 normalizeName(query.name()),
@@ -79,6 +106,10 @@ public class ProfileService {
         if (id != null) {
             profiles.deleteById(id);
         }
+    }
+
+    private Optional<UserProfileEntity> anonymous(UUID cookieId) {
+        return find(cookieId).filter(p -> p.getUserId() == null);
     }
 
     private static String normalizeName(String raw) {
