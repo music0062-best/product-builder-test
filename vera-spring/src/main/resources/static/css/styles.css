@@ -35,3 +35,6 @@
 input:checked + .pref-chip { background: #43241A; border-color: #43241A; color: #FFFFFF; }
 input[type="checkbox"]:checked + .pref-chip::before { content: '✕'; font-size: 10px; }
 input:focus-visible + .pref-chip { outline: 2px solid #43241A; outline-offset: 2px; }
+
+/* Icons keep their size next to long, wrapping text in flex rows */
+.material-symbols-outlined { flex-shrink: 0; }

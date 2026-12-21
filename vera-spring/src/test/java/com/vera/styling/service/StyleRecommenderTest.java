@@ -13,16 +13,22 @@ import com.vera.styling.domain.Reason;
 import com.vera.styling.domain.StylePreferences;
 import com.vera.styling.domain.Tone;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/** Runs against the seeded catalog in the in-memory test database. */
+@SpringBootTest
 class StyleRecommenderTest {
 
     private final StyleRecommender recommender = new StyleRecommender();
-    private final LookCatalog catalog = new LookCatalog();
+
+    @Autowired
+    private LookCatalog catalog;
 
     @Test
     void analyzeClassifiesHeightAndFrame() {

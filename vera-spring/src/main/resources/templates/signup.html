@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko" th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/auth :: head(#{auth.signup.title})}"></head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+  <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+    <div th:replace="~{fragments/auth :: topbar}"></div>
+
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+      <aside th:replace="~{fragments/auth :: benefits}"></aside>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <nav th:replace="~{fragments/auth :: tabs('signup')}"></nav>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" th:text="#{auth.signup.heading}">VÉRA 계정 만들기</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" th:text="#{auth.signup.sub}">가입하면 지금 이 기기에서 입력한 조건이 계정으로 옮겨집니다.</p>
+        </div>
+
+        <form th:action="@{/signup}" th:object="${form}" method="post" novalidate class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signup-email" class="font-label text-label-md text-light-on-surface" th:text="#{auth.email}"></label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">mail</span>
+              <input id="signup-email" th:field="*{email}" type="email" required autocomplete="email" maxlength="255" th:placeholder="#{auth.placeholder.email}"
+                     th:attr="aria-invalid=${#fields.hasErrors('email')},aria-describedby=${#fields.hasErrors('email')} ? 'signup-email-error' : null"
+                     class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                     th:classappend="${#fields.hasErrors('email')} ? 'border-light-error'">
+            </div>
+            <p th:if="${#fields.hasErrors('email')}" id="signup-email-error" th:errors="*{email}" class="flex items-center gap-gutter-xs font-label text-label-md text-light-error"></p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signup-name" class="font-label text-label-md text-light-on-surface" th:text="#{auth.displayName}"></label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">badge</span>
+              <input id="signup-name" th:field="*{displayName}" type="text" required autocomplete="nickname" maxlength="30" th:placeholder="#{auth.placeholder.displayName}"
+                     th:attr="aria-invalid=${#fields.hasErrors('displayName')},aria-describedby=${#fields.hasErrors('displayName')} ? 'signup-name-error' : null"
+                     class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                     th:classappend="${#fields.hasErrors('displayName')} ? 'border-light-error'">
+            </div>
+            <p th:if="${#fields.hasErrors('displayName')}" id="signup-name-error" th:errors="*{displayName}" class="flex items-center gap-gutter-xs font-label text-label-md text-light-error"></p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signup-password" class="font-label text-label-md text-light-on-surface" th:text="#{auth.password}"></label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">lock</span>
+              <input id="signup-password" data-new-password th:field="*{password}" type="password" required autocomplete="new-password" th:placeholder="#{auth.hint.password}"
+                     th:attr="aria-invalid=${#fields.hasErrors('password')},aria-describedby=${#fields.hasErrors('password')} ? 'signup-password-error' : null"
+                     class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded pl-10 pr-11 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                     th:classappend="${#fields.hasErrors('password')} ? 'border-light-error'">
+              <button type="button" data-password-toggle="signup-password" aria-pressed="false" th:aria-label="#{auth.showPassword}" class="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p th:if="${#fields.hasErrors('password')}" id="signup-password-error" th:errors="*{password}" class="flex items-center gap-gutter-xs font-label text-label-md text-light-error"></p>
+            <p id="check-length" class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" th:unless="${#fields.hasErrors('password')}">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span>
+              <span th:text="#{auth.check.length}">8자 이상</span>
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="signup-password-confirm" class="font-label text-label-md text-light-on-surface" th:text="#{auth.passwordConfirm}"></label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">lock_reset</span>
+              <input id="signup-password-confirm" data-new-password-confirm th:field="*{passwordConfirm}" type="password" required autocomplete="new-password" th:placeholder="#{auth.placeholder.passwordConfirm}"
+                     th:attr="aria-invalid=${#fields.hasErrors('passwordConfirm')},aria-describedby=${#fields.hasErrors('passwordConfirm')} ? 'signup-password-confirm-error' : null"
+                     class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded pl-10 pr-11 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                     th:classappend="${#fields.hasErrors('passwordConfirm')} ? 'border-light-error'">
+              <button type="button" data-password-toggle="signup-password-confirm" aria-pressed="false" th:aria-label="#{auth.showPassword}" class="absolute right-1.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p th:if="${#fields.hasErrors('passwordConfirm')}" id="signup-password-confirm-error" th:errors="*{passwordConfirm}" class="flex items-center gap-gutter-xs font-label text-label-md text-light-error"></p>
+            <p id="check-match" hidden class="flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" th:unless="${#fields.hasErrors('passwordConfirm')}">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">radio_button_unchecked</span>
+              <span th:text="#{auth.check.match}">비밀번호 일치</span>
+            </p>
+          </div>
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-lg py-3 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+            <span th:text="#{auth.signup.submit}">가입하기</span>
+          </button>
+        </form>
+
+        <div class="h-px bg-light-outline-variant" aria-hidden="true"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+          <p class="font-body text-body-md text-light-on-surface-variant" th:text="#{auth.signup.hasAccount}">이미 계정이 있나요?</p>
+          <a th:href="@{/login}" class="inline-flex items-center justify-center gap-gutter-xs border border-light-primary text-light-on-surface font-label text-label-lg px-gutter-md py-2 rounded hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span th:text="#{auth.login}">로그인</span>
+          </a>
+        </div>
+
+        <a th:href="@{/}" class="sm:hidden text-center font-label text-label-md text-light-on-surface-variant underline underline-offset-4" th:text="#{auth.continueGuest}">로그인 없이 둘러보기</a>
+      </section>
+    </main>
+  </div>
+  <script th:replace="~{fragments/auth :: scripts}"></script>
+</body>
+</html>

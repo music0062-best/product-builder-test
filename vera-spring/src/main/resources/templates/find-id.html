@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko" th:lang="${lang}" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/auth :: head(#{recovery.findId.title})}"></head>
+<body class="bg-light-surface text-light-on-surface antialiased min-h-screen">
+  <div class="max-w-md mx-auto px-gutter-md py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-lg">
+    <div th:replace="~{fragments/auth :: topbar}"></div>
+
+    <main class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="w-11 h-11 rounded-full bg-light-secondary-container text-light-primary inline-flex items-center justify-center" aria-hidden="true">
+          <span class="material-symbols-outlined text-[22px]">person_search</span>
+        </span>
+        <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md" th:text="#{recovery.findId.title}"></h1>
+        <p class="font-body text-body-md text-light-on-surface-variant" th:text="#{recovery.findId.sub}"></p>
+      </div>
+
+      <form th:action="@{/find-id}" method="post" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="find-name" class="font-label text-label-md text-light-on-surface" th:text="#{recovery.findId.name}">가입할 때 입력한 이름</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] absolute left-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant pointer-events-none" aria-hidden="true">badge</span>
+            <input id="find-name" name="displayName" type="text" required maxlength="30" autocomplete="nickname"
+                   th:value="${displayName}" th:placeholder="#{auth.placeholder.displayName}" th:autofocus="${searched == null}" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-primary text-light-on-primary font-label text-label-lg px-gutter-lg py-3 rounded hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span th:text="#{recovery.findId.submit}">아이디 찾기</span>
+        </button>
+      </form>
+
+      <!-- Result -->
+      <section th:if="${searched}" id="find-id-result" role="status" class="flex flex-col gap-gutter-sm">
+        <th:block th:if="${!#lists.isEmpty(emails)}">
+          <p class="font-label text-label-lg text-light-on-surface" th:text="#{recovery.findId.found(${displayName})}">이 이름으로 가입된 아이디(이메일)</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li th:each="email : ${emails}" class="flex items-center gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-md py-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">mail</span>
+              <span class="font-body text-body-md text-light-on-surface" th:text="${email}">de**@example.com</span>
+            </li>
+          </ul>
+          <p class="font-label text-label-md text-light-on-surface-variant" th:text="#{recovery.findId.maskNote}">개인정보 보호를 위해 일부만 표시합니다.</p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <a th:href="@{/login}" class="inline-flex items-center justify-center gap-gutter-xs border border-light-primary text-light-on-surface font-label text-label-lg px-gutter-md py-2.5 rounded hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" th:text="#{auth.login}">로그인</a>
+            <a th:href="@{/forgot-password}" class="inline-flex items-center justify-center gap-gutter-xs border border-light-primary text-light-on-surface font-label text-label-lg px-gutter-md py-2.5 rounded hover:bg-light-secondary-container transition-colors duration-state-change ease-state-change" th:text="#{recovery.forgotPassword}">비밀번호 찾기</a>
+          </div>
+        </th:block>
+        <p th:if="${#lists.isEmpty(emails)}" class="flex items-start gap-gutter-sm bg-light-surface-container-low rounded px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+          <span th:text="#{recovery.findId.none}">이 이름으로 가입된 계정이 없습니다.</span>
+        </p>
+      </section>
+
+      <div class="h-px bg-light-outline-variant" aria-hidden="true"></div>
+      <p th:replace="~{fragments/auth :: recoveryLinks}"></p>
+    </main>
+  </div>
+  <script th:replace="~{fragments/auth :: scripts}"></script>
+</body>
+</html>

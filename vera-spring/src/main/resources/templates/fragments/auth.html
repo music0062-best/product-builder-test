@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<!-- Shared pieces for the login and signup pages -->
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFF8F6">
+  <title th:text="|${title} · VÉRA|">VÉRA</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script th:src="@{/js/tailwind-config.js}" id="tailwind-config"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+  <!-- Top bar: logo home, "continue without an account", language -->
+  <div th:fragment="topbar" class="flex items-center justify-between gap-gutter-sm">
+    <a th:href="@{/}" class="font-display text-headline-lg text-light-on-surface tracking-tight" data-design-text-token="headline-lg" th:title="#{auth.backHome}">VÉRA</a>
+    <div class="flex items-center gap-gutter-md">
+      <a th:href="@{/}" class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+        <span th:text="#{auth.continueGuest}">로그인 없이 둘러보기</span>
+      </a>
+      <div role="group" th:aria-label="#{lang.aria}" class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-lowest p-0.5 font-label text-label-md">
+        <a th:each="code : ${ {'ko', 'en'} }"
+           th:href="@{${authPath}(lang=${code})}"
+           th:text="${#strings.toUpperCase(code)}"
+           th:attr="aria-current=${code == lang} ? 'true' : null"
+           th:class="${code == lang} ? 'px-2 py-1 rounded-sm bg-light-primary text-light-on-primary' : 'px-2 py-1 rounded-sm text-light-on-surface-variant hover:text-light-on-surface'">KO</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left panel on wide screens: what an account gives you -->
+  <aside th:fragment="benefits" class="hidden md:flex relative overflow-hidden rounded-md bg-light-primary text-light-on-primary min-h-[560px]">
+    <img th:src="@{/images/look-01-modern-office.jpg}" alt="" aria-hidden="true" decoding="async"
+         class="absolute inset-0 w-full h-full object-cover opacity-30">
+    <div class="relative flex flex-col justify-end gap-gutter-md p-gutter-xl">
+      <p class="font-label text-label-md tracking-widest uppercase text-light-on-primary-container">VÉRA ACCOUNT</p>
+      <h2 class="font-headline text-headline-md" th:text="#{auth.benefits.title}">내 체형에 맞춘 코디, 계정에 저장하세요</h2>
+      <ul class="flex flex-col gap-gutter-sm font-body text-body-md">
+        <li class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">straighten</span>
+          <span th:text="#{auth.benefit.save}">키·몸무게와 스타일 선호를 저장해 매번 다시 입력할 필요가 없어요</span>
+        </li>
+        <li class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">devices</span>
+          <span th:text="#{auth.benefit.devices}">다른 기기에서도 로그인하면 같은 추천을 이어서 볼 수 있어요</span>
+        </li>
+        <li class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+          <span th:text="#{auth.benefit.private}">비밀번호는 암호화해 저장하고, 로그아웃하면 이 기기의 정보는 지워져요</span>
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- 로그인 | 회원가입 tabs; each is its own page -->
+  <nav th:fragment="tabs(active)" th:aria-label="#{auth.tabs.aria}"
+       class="grid grid-cols-2 p-1 rounded bg-light-surface-container border border-light-outline-variant font-label text-label-lg">
+    <a th:href="@{/login}" th:text="#{auth.login}"
+       th:attr="aria-current=${active == 'login'} ? 'page' : null"
+       th:class="${active == 'login'} ? 'text-center py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm' : 'text-center py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface'">로그인</a>
+    <a th:href="@{/signup}" th:text="#{auth.signup}"
+       th:attr="aria-current=${active == 'signup'} ? 'page' : null"
+       th:class="${active == 'signup'} ? 'text-center py-2 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm' : 'text-center py-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface'">회원가입</a>
+  </nav>
+
+  <!-- Links under the login form and on recovery pages -->
+  <p th:fragment="recoveryLinks" class="flex items-center justify-center gap-gutter-sm font-label text-label-md text-light-on-surface-variant">
+    <a th:href="@{/find-id}" class="hover:text-light-on-surface hover:underline underline-offset-4" th:text="#{recovery.findId}">아이디 찾기</a>
+    <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+    <a th:href="@{/forgot-password}" class="hover:text-light-on-surface hover:underline underline-offset-4" th:text="#{recovery.forgotPassword}">비밀번호 찾기</a>
+    <span class="w-px h-3 bg-light-outline-variant" aria-hidden="true"></span>
+    <a th:href="@{/login}" class="hover:text-light-on-surface hover:underline underline-offset-4" th:text="#{auth.login}">로그인</a>
+  </p>
+
+  <!-- Show / hide buttons for [data-password-toggle], and live checks for [data-password-check] -->
+  <script th:fragment="scripts" th:inline="javascript">
+    (function () {
+      const SHOW = /*[[#{auth.showPassword}]]*/ 'show';
+      const HIDE = /*[[#{auth.hidePassword}]]*/ 'hide';
+      document.querySelectorAll('[data-password-toggle]').forEach(function (btn) {
+        const input = document.getElementById(btn.getAttribute('data-password-toggle'));
+        const icon = btn.querySelector('.material-symbols-outlined');
+        btn.addEventListener('click', function () {
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          icon.textContent = show ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', show ? HIDE : SHOW);
+          btn.setAttribute('aria-pressed', String(show));
+        });
+      });
+      // Signup and reset: tick off "8+ characters" and "passwords match" while typing
+      const pw = document.querySelector('[data-new-password]');
+      const confirm = document.querySelector('[data-new-password-confirm]');
+      if (!pw || !confirm) return;
+      function mark(id, ok, show) {
+        const row = document.getElementById(id);
+        if (!row) return;
+        row.querySelector('.material-symbols-outlined').textContent = ok ? 'check_circle' : 'radio_button_unchecked';
+        row.classList.toggle('text-light-tertiary', ok);
+        row.classList.toggle('text-light-on-surface-variant', !ok);
+        row.hidden = !show;
+      }
+      function update() {
+        mark('check-length', pw.value.length >= 8, true);
+        mark('check-match', confirm.value.length > 0 && confirm.value === pw.value, confirm.value.length > 0);
+      }
+      pw.addEventListener('input', update);
+      confirm.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

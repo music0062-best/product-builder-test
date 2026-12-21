@@ -11,6 +11,9 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- CSRF token for app.js requests (POST/DELETE /api/profile) -->
+  <meta name="_csrf" th:if="${_csrf != null}" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
   <title th:text="${seo.title()}">VÉRA — AI 퍼스널 스타일리스트 | 체형·취향 맞춤 코디 추천</title>
   <meta name="description" th:content="${seo.description()}">
   <meta name="robots" content="index, follow, max-image-preview:large">
